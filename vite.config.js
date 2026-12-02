@@ -8,6 +8,10 @@ export default defineConfig({
     VitePWA({
   registerType: 'autoUpdate',
   workbox: {
+    // La versión nueva toma el control apenas se instala (evita servir una app vieja sin rutas nuevas)
+    skipWaiting: true,
+    clientsClaim: true,
+    cleanupOutdatedCaches: true,
     // Capturas, miniaturas y certificados: se guardan al verlos y la próxima visita carga al instante
     runtimeCaching: [
       {
