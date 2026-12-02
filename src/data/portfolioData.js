@@ -129,6 +129,14 @@ export const portfolioData = {
       open_pdf: 'Ver PDF completo',
       download_pdf: 'Descargar PDF',
     },
+    cvPage: {
+      eyebrow: 'Currículum',
+      title: 'Mi CV',
+      sub: 'Una página con mi experiencia, proyectos y formación. Descárgalo en PDF o imprímelo.',
+      download: 'Descargar PDF',
+      print: 'Imprimir',
+      open_pdf: 'Abrir PDF',
+    },
     cta: {
       title: '¿Tienes un proyecto en mente?',
       sub: 'Cuéntamelo. Te respondo en menos de 24 horas con una propuesta clara.',
@@ -273,6 +281,14 @@ export const portfolioData = {
       highlight: 'Featured',
       open_pdf: 'Open full PDF',
       download_pdf: 'Download PDF',
+    },
+    cvPage: {
+      eyebrow: 'Résumé',
+      title: 'My CV',
+      sub: 'One page with my experience, projects and education. Download it as PDF or print it.',
+      download: 'Download PDF',
+      print: 'Print',
+      open_pdf: 'Open PDF',
     },
     cta: {
       title: 'Got a project in mind?',

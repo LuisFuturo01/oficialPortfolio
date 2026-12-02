@@ -49,7 +49,7 @@ const HeroSection = ({ content }) => {
               <span><MapPin size={15} /> {me.location}</span>
               <a href={me.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={16} /> GitHub</a>
               <a href={me.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={16} /> LinkedIn</a>
-              <a href={me.links.cv} target="_blank" rel="noopener noreferrer"><FileText size={16} /> {ui.view_cv}</a>
+              <Link to="/cv"><FileText size={16} /> {ui.view_cv}</Link>
             </div>
           </Reveal>
         </div>

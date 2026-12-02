@@ -18,6 +18,7 @@ import Certificates from './components/Certificates';
 import ContactSection from './components/Contact';
 import Footer from './components/Footer';
 import NotFound from './components/NotFound';
+import CvPage from './components/CvPage';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -77,6 +78,7 @@ const App = () => {
           <Route path="/skills" element={<><SkillsSection {...p} /><CTA {...p} /></>} />
           <Route path="/certificates" element={<><Certificates {...p} page /><CTA {...p} /></>} />
           <Route path="/about" element={<><AboutMe {...p} page /><Process {...p} /><CTA {...p} /></>} />
+          <Route path="/cv" element={<CvPage {...p} />} />
           <Route path="/contact" element={<ContactSection {...p} />} />
           <Route path="*" element={<NotFound content={content} />} />
         </Routes>
