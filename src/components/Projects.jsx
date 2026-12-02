@@ -5,6 +5,7 @@ import { CATEGORIES, projects } from '../data/projects';
 import ProjectCard from './ProjectCard';
 import ProjectModal from './ProjectModal';
 import { Reveal, SectionHeader } from './UI';
+import ScrollRow from './ScrollRow';
 
 /** Estado compartido del modal sincronizado con ?p=slug (enlace directo a un proyecto). */
 const useProjectModal = () => {
@@ -65,13 +66,13 @@ const ProjectsPage = ({ content, lang }) => {
         <SectionHeader eyebrow={content.sections.projects.label} title={ui.projects_title} sub={ui.projects_sub} />
 
         <Reveal className="filters">
-          <div className="filters__chips" role="tablist">
+          <ScrollRow className="filters__chips" activeKey={cat} label={content.sections.projects.label}>
             {CATEGORIES.map((c) => (
               <button key={c.id} role="tab" aria-selected={cat === c.id} className={`filter ${cat === c.id ? 'is-active' : ''}`} onClick={() => setCat(c.id)}>
                 {c[lang]} <span>{counts[c.id] || 0}</span>
               </button>
             ))}
-          </div>
+          </ScrollRow>
           <label className="search">
             <Search size={16} />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={ui.search} aria-label={ui.search} />

@@ -313,7 +313,7 @@ p { margin: 0; }
 }
 .filters {
   display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-bottom: 32px;
-  &__chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; &::-webkit-scrollbar { display: none; } @include md { width: 100%; } }
+  &__chips { min-width: 0; max-width: 100%; @include md { width: 100%; } }
 }
 .filter {
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; white-space: nowrap;
@@ -666,8 +666,8 @@ p { margin: 0; }
 .stage__video { display: block; background: #0b0f1a; max-height: 64vh; object-fit: contain; }
 
 // ---------------------------------------------------------------- certificados (coverflow)
-.cert-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px;
-  @include md { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; scrollbar-width: none; } }
+.cert-filters { margin-bottom: 28px;
+  .scroll-row__track { flex-wrap: wrap; justify-content: center; @include md { flex-wrap: nowrap; justify-content: flex-start; } } }
 .coverflow {
   position: relative; display: flex; align-items: center; gap: 8px; perspective: 1600px;
   overflow-x: clip; overflow-y: visible; padding: 10px 0;
@@ -724,3 +724,26 @@ p { margin: 0; }
     iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; }
   }
 }
+
+// ---------------------------------------------------------------- fila deslizable (filtros en móvil)
+.scroll-row {
+  position: relative; min-width: 0;
+  &__track { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; overscroll-behavior-x: contain;
+    &::-webkit-scrollbar { display: none; } > * { flex: 0 0 auto; }
+    --fl: 0px; --fr: 0px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); }
+  &.has-left &__track { --fl: 56px; }
+  &.has-right &__track { --fr: 56px; }
+  // flecha en el lado con más opciones (toca para avanzar)
+  &__hint {
+    position: absolute; top: 50%; z-index: 2; width: 28px; height: 28px; margin-top: -17px; display: grid; place-items: center; padding: 0;
+    border-radius: 50%; border: 1px solid var(--border); background: var(--surface-solid); color: var(--accent); cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    &--left { left: -2px; }
+    &--right { right: -2px; svg { animation: hintNudge 1.6s ease-in-out infinite; } }
+  }
+  &.has-left &__hint--left, &.has-right &__hint--right { opacity: 1; pointer-events: auto; }
+}
+@keyframes hintNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-row__hint svg { animation: none; } }

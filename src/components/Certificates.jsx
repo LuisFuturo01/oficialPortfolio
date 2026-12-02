@@ -5,6 +5,7 @@ import { CERT_GROUPS, CERT_PDF, certificates } from '../data/certificates';
 import { useLockBody } from '../hooks/usePortfolioHooks';
 import { Reveal, SectionHeader } from './UI';
 import { preload, thumb } from '../utils/media';
+import ScrollRow from './ScrollRow';
 
 const Lightbox = ({ cert, lang, ui, onClose, onPrev, onNext }) => {
   useLockBody(true);
@@ -75,12 +76,14 @@ const Certificates = ({ content, lang, page = false }) => {
       <div className="container">
         <SectionHeader eyebrow={`${certificates.length} ${t.eyebrow}`} title={t.title} sub={t.sub} />
 
-        <Reveal className="cert-filters">
-          {CERT_GROUPS.map((g) => (
-            <button key={g.id} className={`filter ${group === g.id ? 'is-active' : ''}`} onClick={() => setGroup(g.id)}>
-              {g[lang]} <span>{counts[g.id] || 0}</span>
-            </button>
-          ))}
+        <Reveal>
+          <ScrollRow className="cert-filters" activeKey={group} label={t.title}>
+            {CERT_GROUPS.map((g) => (
+              <button key={g.id} role="tab" aria-selected={group === g.id} className={`filter ${group === g.id ? 'is-active' : ''}`} onClick={() => setGroup(g.id)}>
+                {g[lang]} <span>{counts[g.id] || 0}</span>
+              </button>
+            ))}
+          </ScrollRow>
         </Reveal>
 
         <div
