@@ -7,7 +7,22 @@ export default defineConfig({
     react(),
     VitePWA({
   registerType: 'autoUpdate',
-  includeAssets: ['favicon.ico', 'robots.txt', 'src/assets/image/profile.jpeg'],
+  workbox: {
+    // Capturas, miniaturas y certificados: se guardan al verlos y la próxima visita carga al instante
+    runtimeCaching: [
+      {
+        urlPattern: ({ url }) => /^\/(thumbs|projects|certificates)\/.*\.webp$/.test(url.pathname) || url.pathname === '/profile.webp',
+        handler: 'CacheFirst',
+        options: { cacheName: 'imagenes', expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 30 } },
+      },
+      {
+        urlPattern: ({ url }) => url.origin === 'https://fonts.gstatic.com' || url.origin === 'https://fonts.googleapis.com',
+        handler: 'StaleWhileRevalidate',
+        options: { cacheName: 'fuentes' },
+      },
+    ],
+  },
+  includeAssets: ['favicon.ico', 'robots.txt', 'profile.webp'],
   manifest: {
     name: 'Portafolio Luis Zeballos',
     short_name: 'Luis Zeballos',

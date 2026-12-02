@@ -1,11 +1,16 @@
 import React, { useRef } from 'react';
 import { ArrowUpRight, Github, Images, Lock, Monitor, PlayCircle, Smartphone, TabletSmartphone, Users } from 'lucide-react';
 import { Tilt } from './Effects';
+import { preload, thumb } from '../utils/media';
 
-const ProjectCard = ({ project, lang, ui, onOpen, large = false }) => {
+const ProjectCard = ({ project, lang, ui, onOpen, large = false, eager = false }) => {
   const videoRef = useRef(null);
   // Vista previa: el video solo se descarga y reproduce al pasar el mouse
-  const play = () => { const v = videoRef.current; if (v) { v.preload = 'auto'; v.play().catch(() => {}); } };
+  const play = () => {
+    const v = videoRef.current; if (v) { v.preload = 'auto'; v.play().catch(() => {}); }
+    // Anticipa el modal: precarga la primera captura en tamaño completo
+    [cover, ...(project.shots.desktop.slice(0, 2))].forEach((s) => s && preload(s.src));
+  };
   const stop = () => { const v = videoRef.current; if (v) { v.pause(); v.currentTime = 0; } };
   const android = project.shots.android || [];
   const preferred = project.primary && (project.shots[project.primary] || [])[0];
@@ -26,9 +31,9 @@ const ProjectCard = ({ project, lang, ui, onOpen, large = false }) => {
         )}
         {cover ? (
           <>
-            <img src={cover.src} alt={cover.caption[lang]} loading="lazy" className={portrait ? 'is-portrait' : ''} />
+            <img src={thumb(cover.src)} alt={cover.caption[lang]} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" className={portrait ? 'is-portrait' : ''} />
             {!portrait && mobileCover && (
-              <span className="project-card__phone" aria-hidden="true"><img src={mobileCover.src} alt="" loading="lazy" /></span>
+              <span className="project-card__phone" aria-hidden="true"><img src={thumb(mobileCover.src)} alt="" loading="lazy" decoding="async" /></span>
             )}
           </>
         ) : (

@@ -26,7 +26,7 @@ export const FeaturedProjects = ({ content, lang }) => {
         <div className="projects-grid projects-grid--featured">
           {featured.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 3) * 70}>
-              <ProjectCard project={p} lang={lang} ui={ui} onOpen={open} large={i < 2} />
+              <ProjectCard project={p} lang={lang} ui={ui} onOpen={open} large={i < 2} eager={i < 2} />
             </Reveal>
           ))}
         </div>
@@ -82,7 +82,7 @@ const ProjectsPage = ({ content, lang }) => {
           <div className="projects-grid">
             {list.map((p, i) => (
               <Reveal key={`${cat}-${q}-${p.slug}`} delay={(i % 3) * 60}>
-                <ProjectCard project={p} lang={lang} ui={ui} onOpen={open} />
+                <ProjectCard project={p} lang={lang} ui={ui} onOpen={open} eager={i < 3} />
               </Reveal>
             ))}
           </div>

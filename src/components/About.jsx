@@ -1,7 +1,6 @@
 import React from 'react';
 import { FileText, MessageCircle } from 'lucide-react';
 import { Icon, Reveal } from './UI';
-import profileimg from '../assets/images/profile.jpeg';
 
 const AboutMe = ({ content, page = false }) => {
   const { about, ui, personal_data: me } = content;
@@ -9,7 +8,7 @@ const AboutMe = ({ content, page = false }) => {
     <section className={`section ${page ? 'section--page' : 'section--alt'}`} id="about">
       <div className="container about">
         <Reveal className="about__photo">
-          <img src={profileimg} alt={me.name} loading="lazy" />
+          <img src="/profile.webp" alt={me.name} loading="lazy" decoding="async" width="720" height="720" />
           <div className="about__badge">
             <strong>{me.short}</strong>
             <span>Full Stack · AI · Mobile</span>

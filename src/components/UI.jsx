@@ -44,10 +44,10 @@ export const Typewriter = ({ words, delay = 2200 }) => {
 };
 
 export const Reveal = ({ children, delay = 0, as = 'div', className = '' }) => {
-  const [ref, isVisible] = useIntersectionObserver();
+  const [ref, isVisible, instant] = useIntersectionObserver();
   return React.createElement(
     as,
-    { ref, className: `reveal ${isVisible ? 'is-visible' : ''} ${className}`, style: { transitionDelay: `${delay}ms`, '--reveal-delay': `${delay}ms` } },
+    { ref, className: `reveal ${isVisible ? 'is-visible' : ''} ${instant ? 'is-instant' : ''} ${className}`, style: instant ? undefined : { transitionDelay: `${Math.min(delay, 180)}ms` } },
     children,
   );
 };

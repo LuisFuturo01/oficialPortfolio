@@ -41,17 +41,16 @@ export const useDynamicTitle = (name) => {
     }, [titles]);
 };
 
-// Detector de visibilidad por posición (un único listener compartido).
-// No usa IntersectionObserver porque Chrome descuenta el clip-path propio del elemento,
-// y la animación de revelado parte de un elemento 100 % recortado.
+// Detector de visibilidad por posición (un único listener compartido, sin IntersectionObserver por elemento).
+// Lo que ya pasó (arriba de la pantalla, p. ej. al entrar por un enlace directo) se marca visible al instante.
 const watchers = new Set();
 let ticking = false;
 const checkAll = () => {
     ticking = false;
-    const limit = window.innerHeight * 0.92;
+    const limit = window.innerHeight + 60;
     watchers.forEach((w) => {
         const r = w.el.getBoundingClientRect();
-        if (r.top < limit && r.bottom > 0) { w.onVisible(); watchers.delete(w); }
+        if (r.top < limit) { w.onVisible(r.bottom <= 0); watchers.delete(w); }
     });
     if (!watchers.size) {
         window.removeEventListener('scroll', schedule);
@@ -61,13 +60,13 @@ const checkAll = () => {
 function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(checkAll); } }
 
 export const useIntersectionObserver = () => {
-    const [isIntersecting, setIntersecting] = useState(false);
+    const [state, setState] = useState(0); // 0 oculto · 1 visible (anima) · 2 visible al instante
     const ref = useRef(null);
 
     useEffect(() => {
         const el = ref.current;
         if (!el) return undefined;
-        const w = { el, onVisible: () => setIntersecting(true) };
+        const w = { el, onVisible: (passed) => setState(passed ? 2 : 1) };
         if (!watchers.size) {
             window.addEventListener('scroll', schedule, { passive: true });
             window.addEventListener('resize', schedule);
@@ -77,7 +76,7 @@ export const useIntersectionObserver = () => {
         return () => { watchers.delete(w); };
     }, []);
 
-    return [ref, isIntersecting];
+    return [ref, state > 0, state === 2];
 };
 
 // Hook MouseTracker con Throttling vía requestAnimationFrame (Mejora Crítica de Rendimiento)

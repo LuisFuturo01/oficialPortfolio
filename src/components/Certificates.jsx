@@ -4,6 +4,7 @@ import { Award, ChevronLeft, ChevronRight, Download, ExternalLink, Maximize2, X 
 import { CERT_GROUPS, CERT_PDF, certificates } from '../data/certificates';
 import { useLockBody } from '../hooks/usePortfolioHooks';
 import { Reveal, SectionHeader } from './UI';
+import { preload, thumb } from '../utils/media';
 
 const Lightbox = ({ cert, lang, ui, onClose, onPrev, onNext }) => {
   useLockBody(true);
@@ -21,7 +22,7 @@ const Lightbox = ({ cert, lang, ui, onClose, onPrev, onNext }) => {
       <button className="icon-btn cert-lightbox__close" onClick={onClose} aria-label={ui.close}><X size={20} /></button>
       <button className="stage__nav cert-lightbox__nav cert-lightbox__nav--prev" onClick={(e) => { e.stopPropagation(); onPrev(); }} aria-label={ui.prev}><ChevronLeft size={22} /></button>
       <figure onClick={(e) => e.stopPropagation()}>
-        <img src={cert.img} alt={cert.title[lang]} />
+        <img key={cert.img} src={cert.img} alt={cert.title[lang]} decoding="async" style={{ backgroundImage: `url(${thumb(cert.img)})`, '--ar': cert.ar }} />
         <figcaption><strong>{cert.title[lang]}</strong><span>{[cert.issuer, cert.date].filter(Boolean).join(' · ')}</span></figcaption>
       </figure>
       <button className="stage__nav cert-lightbox__nav cert-lightbox__nav--next" onClick={(e) => { e.stopPropagation(); onNext(); }} aria-label={ui.next}><ChevronRight size={22} /></button>
@@ -57,6 +58,11 @@ const Certificates = ({ content, lang, page = false }) => {
   }, []);
 
   const current = list[index];
+  // Miniaturas vecinas listas antes de que el carrusel avance; en el visor, la imagen completa
+  useEffect(() => {
+    [1, 2, -1].forEach((d) => preload(thumb(list[(index + d + total) % total]?.img)));
+    if (zoom) [1, -1].forEach((d) => preload(list[(index + d + total) % total]?.img));
+  }, [index, total, list, zoom]);
   const offset = (i) => {
     let d = i - index;
     if (d > total / 2) d -= total;
@@ -102,7 +108,7 @@ const Certificates = ({ content, lang, page = false }) => {
                   aria-label={cert.title[lang]}
                   tabIndex={d === 0 ? 0 : -1}
                 >
-                  <img src={cert.img} alt="" loading={Math.abs(d) <= 1 ? 'eager' : 'lazy'} />
+                  <img src={thumb(cert.img)} alt="" loading={Math.abs(d) <= 1 ? 'eager' : 'lazy'} decoding="async" />
                   {cert.highlight && <span className="coverflow__badge"><Award size={13} /> {t.highlight}</span>}
                   {d === 0 && <span className="coverflow__zoom"><Maximize2 size={16} /></span>}
                 </button>

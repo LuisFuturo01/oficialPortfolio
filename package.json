@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "thumbs": "python scripts/make-thumbs.py"
   },
   "dependencies": {
     "emailjs-com": "^3.2.0",

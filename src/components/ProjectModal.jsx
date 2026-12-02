@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, ExternalLink, Github, Lock, Monitor, PlayCircle, Smartphone, TabletSmartphone, Users, X, Check } from 'lucide-react';
 import { useLockBody } from '../hooks/usePortfolioHooks';
+import { preload, thumb } from '../utils/media';
 
 const FRAMES = { mobile: 'phone', android: 'phone phone--landscape', phone: 'phone', landscape: 'phone phone--landscape', browser: 'browser' };
 
@@ -45,6 +46,11 @@ const ProjectModal = ({ project, lang, ui, onClose }) => {
   };
 
   const current = list[index];
+  // Precarga la captura siguiente y la anterior para que el carrusel no espere
+  useEffect(() => {
+    if (view === 'video' || total < 2) return;
+    [1, -1, 2].forEach((d) => preload(list[(index + d + total) % total]?.src));
+  }, [index, view, total, list]);
 
   return createPortal(
     <div className="modal" role="dialog" aria-modal="true" aria-label={project.name[lang]} onClick={onClose}>
@@ -74,7 +80,8 @@ const ProjectModal = ({ project, lang, ui, onClose }) => {
                     <video key={current.src} src={current.src} poster={current.poster} className="stage__img stage__video"
                       autoPlay muted loop playsInline controls preload="metadata" aria-label={current.caption[lang]} />
                   ) : (
-                    <img key={current.src} src={current.src} alt={current.caption[lang]} className="stage__img" />
+                    <img key={current.src} src={current.src} alt={current.caption[lang]} className="stage__img" decoding="async"
+                      style={{ backgroundImage: `url(${thumb(current.src)})` }} />
                   )}
                 </div>
                 {total > 1 && <button className="stage__nav stage__nav--next" onClick={() => go(1)} aria-label={ui.next}><ChevronRight size={22} /></button>}
@@ -86,7 +93,7 @@ const ProjectModal = ({ project, lang, ui, onClose }) => {
                 <div className={`thumbs thumbs--${view}`}>
                   {list.map((s, i) => (
                     <button key={s.src} className={i === index ? 'is-active' : ''} onClick={() => setIndex(i)} aria-label={s.caption[lang]}>
-                      <img src={s.poster || s.src} alt="" loading="lazy" />
+                      <img src={thumb(s.poster || s.src)} alt="" loading="lazy" decoding="async" />
                     </button>
                   ))}
                 </div>
