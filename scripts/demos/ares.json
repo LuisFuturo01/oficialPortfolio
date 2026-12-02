@@ -1,0 +1,4 @@
+{"slug":"ares-twin","steps":[{"goto":"http://localhost:5173/?role=spectator&modo=mision"},{"wait":42000},
+ {"click":"button:has-text('×60')"},{"click":"button:has-text('◀')"},{"mark":1},{"wait":6000},
+ {"click":"button:has-text('3ª persona')"},{"wait":6000},{"click":"button:has-text('JARVIS')"},{"wait":4000},{"click":"button:has-text('JARVIS')"},{"wait":4000},
+ {"goto":"http://localhost/PersonalProjects/NasaSpaceApps/demo/visor_mision.html"},{"wait":2500},{"click":"button:has-text('Reproducir')"},{"wait":6000}]}

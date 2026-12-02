@@ -1,0 +1,2 @@
+{"slug":"luchopolis","steps":[{"goto":"http://localhost/PersonalProjects/monopoly/luchopolis-web/"},{"wait":2500},{"mark":1},{"wait":1500},
+ {"scroll":700},{"wait":1500},{"scroll":800},{"wait":1500},{"scroll":800},{"wait":1500},{"scroll":800},{"wait":1500}]}

@@ -10,7 +10,7 @@ for (const p of projects) for (const kind of ['desktop', 'mobile', 'android']) f
   used.add(s.src);
   if (!existsSync(join(pub, s.src))) { missing++; console.log('FALTA', s.src); }
 }
-for (const p of projects) if (p.video) for (const f of [p.video.src, p.video.poster]) {
+for (const p of projects) for (const f of (p.videos || []).flatMap((v) => [v.src, v.poster])) {
   used.add(f);
   if (!existsSync(join(pub, f))) { missing++; console.log('FALTA', f); }
 }

@@ -103,6 +103,8 @@ def step(page, k, v):
                 x, y = bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2
                 page.mouse.move(x, y); page.mouse.down()
                 page.mouse.move(x + v[1], y + v[2], steps=25); page.mouse.up()
+            elif k == 'hold':  # [tecla, ms]: mantiene presionada una tecla
+                page.keyboard.down(v[0]); page.wait_for_timeout(v[1]); page.keyboard.up(v[0])
             elif k == 'eval':
                 page.evaluate(v)
             elif k == 'key':

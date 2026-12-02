@@ -1,0 +1,3 @@
+{"slug":"umsenos-nuclear","steps":[{"goto":"http://localhost/PersonalProjects/Umse%C3%B1os-Nuclear/builerz-master/index.html"},{"wait":2500},{"mark":1},{"wait":1800},
+ {"scroll":700},{"wait":1200},{"scroll":800},{"wait":1200},{"goto":"http://localhost/PersonalProjects/Umse%C3%B1os-Nuclear/builerz-master/service.html"},{"wait":2000},{"scroll":600},{"wait":1500},
+ {"goto":"http://localhost/PersonalProjects/Umse%C3%B1os-Nuclear/builerz-master/team.html"},{"wait":2000},{"scroll":600},{"wait":1500}]}

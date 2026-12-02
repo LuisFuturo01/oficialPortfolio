@@ -3,7 +3,7 @@ const personal = {
   short: 'Luis Zeballos',
   location: 'La Paz, Bolivia',
   links: {
-    cv: 'https://drive.google.com/file/d/1ERtkPq25x1BRZsm-8uydchcKPsXLftXo/view?usp=sharing',
+    cv: '/assets/datos-certificados/CV_Luis_Zeballos_es.pdf',
     github: 'https://github.com/LuisFuturo01',
     linkedin: 'https://www.linkedin.com/in/luis-alejandro-zeballos-quiroz-324bab2b9/',
     email: 'mailto:luis.zeballos.quiroz@gmail.com',
@@ -21,6 +21,7 @@ export const portfolioData = {
       services: { label: 'Servicios', path: '/services' },
       projects: { label: 'Proyectos', path: '/projects' },
       skills: { label: 'Stack', path: '/skills' },
+      certificates: { label: 'Certificados', path: '/certificates' },
       about: { label: 'Sobre mí', path: '/about' },
       contact: { label: 'Contacto', path: '/contact' },
     },
@@ -40,6 +41,7 @@ export const portfolioData = {
       android: 'App Android',
       video: 'Demo en video',
       video_caption: 'Mini-demo del sistema funcionando',
+      video_app_caption: 'App real grabada en un teléfono Android',
       features: 'Lo que hace',
       stack: 'Tecnologías',
       close: 'Cerrar',
@@ -113,11 +115,19 @@ export const portfolioData = {
       p2: 'Participo en hackatones como NASA Space Apps y Hackatom, donde he trabajado con datos reales de la NASA, visión artificial y física nuclear. Me encanta llevar la tecnología de punta — IA, 3D, realidad virtual — a problemas concretos de negocio.',
       p3: 'No solo busco que las cosas funcionen: entiendo el propósito detrás de cada línea de código, y me integro rápido a cualquier equipo para aportar valor desde el primer día.',
       highlights: [
-        { icon: 'Trophy', text: 'Hackatones NASA Space Apps & Hackatom' },
+        { icon: 'Trophy', text: '2º lugar Global HackAtom Bolivia (Rosatom)' },
         { icon: 'Building2', text: 'Sistemas en producción para empresas' },
         { icon: 'Globe', text: 'Español, inglés, portugués y francés' },
         { icon: 'GraduationCap', text: 'Aprendizaje continuo en IA y nuevas tecnologías' },
       ],
+    },
+    certificates: {
+      eyebrow: 'certificados',
+      title: 'Formación y reconocimientos',
+      sub: 'Títulos, experiencia laboral, hackatones y cursos verificables. Toca un certificado para verlo en grande o descarga el PDF completo.',
+      highlight: 'Destacado',
+      open_pdf: 'Ver PDF completo',
+      download_pdf: 'Descargar PDF',
     },
     cta: {
       title: '¿Tienes un proyecto en mente?',
@@ -150,12 +160,13 @@ export const portfolioData = {
 
   // ================= ENGLISH =================
   en: {
-    personal_data: personal,
+    personal_data: { ...personal, links: { ...personal.links, cv: '/assets/datos-certificados/CV_Luis_Zeballos_en.pdf' } },
     sections: {
       hero: { label: 'Home', path: '/' },
       services: { label: 'Services', path: '/services' },
       projects: { label: 'Projects', path: '/projects' },
       skills: { label: 'Stack', path: '/skills' },
+      certificates: { label: 'Certificates', path: '/certificates' },
       about: { label: 'About', path: '/about' },
       contact: { label: 'Contact', path: '/contact' },
     },
@@ -175,6 +186,7 @@ export const portfolioData = {
       android: 'Android app',
       video: 'Video demo',
       video_caption: 'Mini-demo of the system running',
+      video_app_caption: 'Real app recorded on an Android phone',
       features: 'What it does',
       stack: 'Technologies',
       close: 'Close',
@@ -248,11 +260,19 @@ export const portfolioData = {
       p2: "I compete in hackathons like NASA Space Apps and Hackatom, where I've worked with real NASA data, computer vision and nuclear physics. I love bringing cutting-edge tech — AI, 3D, virtual reality — to concrete business problems.",
       p3: "I don't just want things to work: I understand the purpose behind every line of code, and I quickly integrate into any team to add value from day one.",
       highlights: [
-        { icon: 'Trophy', text: 'NASA Space Apps & Hackatom hackathons' },
+        { icon: 'Trophy', text: '2nd place Global HackAtom Bolivia (Rosatom)' },
         { icon: 'Building2', text: 'Production systems for companies' },
         { icon: 'Globe', text: 'Spanish, English, Portuguese and French' },
         { icon: 'GraduationCap', text: 'Continuous learning in AI and new tech' },
       ],
+    },
+    certificates: {
+      eyebrow: 'certificates',
+      title: 'Education & recognition',
+      sub: 'Degrees, work experience, hackathons and verifiable courses. Tap a certificate to enlarge it or download the full PDF.',
+      highlight: 'Featured',
+      open_pdf: 'Open full PDF',
+      download_pdf: 'Download PDF',
     },
     cta: {
       title: 'Got a project in mind?',

@@ -928,12 +928,21 @@ export const projects = [
   },
 ];
 
-// Mini-demos en video (WebM VP9, grabadas con scripts/record_demo.py)
+// Mini-demos en video (WebM VP9): web con scripts/record_demo.py, apps Android con scripts/adb_record.py
 const VIDEOS = new Set([
   'snowy-ventas', 'zequitex-ecommerce', 'cotizador-zequitex', 'gestion-universitaria', 'dental-crm', 'radioguard',
   'ajedrez-3d', 'campus-3d', 'catalogo-interactivo', 'shaffer-laws', 'pizarra-tactica', 'poisson', 'integrales',
   'hybrid-quant', 'agua-segura-edo', 'kero-tiwanaku', 'stochastigrid', 'cohete-rk4', 'desafio-financiero',
+  'ares-twin', 'abogados-jr', 'umsenos-nuclear', 'sportadmin', 'locky', 'kivva', 'luchopolis',
 ]);
+// Grabadas en el teléfono real: 'phone' (vertical) o 'landscape'
+const APP_VIDEOS = { 'laser-admin': 'phone', kivva: 'phone', luchopolis: 'landscape' };
+
 projects.forEach((p) => {
-  if (VIDEOS.has(p.slug)) p.video = { src: `/projects/${p.slug}/demo.webm`, poster: `/projects/${p.slug}/demo-poster.webp` };
+  const base = `/projects/${p.slug}`;
+  p.videos = [];
+  if (APP_VIDEOS[p.slug]) p.videos.push({ src: `${base}/demo-app.webm`, poster: `${base}/demo-app-poster.webp`, frame: APP_VIDEOS[p.slug] });
+  if (VIDEOS.has(p.slug)) p.videos.push({ src: `${base}/demo.webm`, poster: `${base}/demo-poster.webp`, frame: 'browser' });
+  // Vista previa de la tarjeta: el primer video horizontal
+  p.video = p.videos.find((v) => v.frame !== 'phone');
 });

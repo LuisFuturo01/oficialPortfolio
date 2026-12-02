@@ -14,6 +14,7 @@ import ProjectsPage, { FeaturedProjects } from './components/Projects';
 import SkillsSection from './components/Skills';
 import { CTA, Process } from './components/Process';
 import AboutMe from './components/About';
+import Certificates from './components/Certificates';
 import ContactSection from './components/Contact';
 import Footer from './components/Footer';
 import NotFound from './components/NotFound';
@@ -65,6 +66,7 @@ const App = () => {
                 <FeaturedProjects {...p} />
                 <Process {...p} />
                 <SkillsSection {...p} compact />
+                <Certificates {...p} />
                 <AboutMe {...p} />
                 <CTA {...p} />
               </>
@@ -73,6 +75,7 @@ const App = () => {
           <Route path="/services" element={<div className="page-top"><Services {...p} /><Process {...p} /><CTA {...p} /></div>} />
           <Route path="/projects" element={<><ProjectsPage {...p} /><CTA {...p} /></>} />
           <Route path="/skills" element={<><SkillsSection {...p} /><CTA {...p} /></>} />
+          <Route path="/certificates" element={<><Certificates {...p} page /><CTA {...p} /></>} />
           <Route path="/about" element={<><AboutMe {...p} page /><Process {...p} /><CTA {...p} /></>} />
           <Route path="/contact" element={<ContactSection {...p} />} />
           <Route path="*" element={<NotFound content={content} />} />

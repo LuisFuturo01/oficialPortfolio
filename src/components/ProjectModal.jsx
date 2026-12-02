@@ -3,21 +3,23 @@ import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, ExternalLink, Github, Lock, Monitor, PlayCircle, Smartphone, TabletSmartphone, Users, X, Check } from 'lucide-react';
 import { useLockBody } from '../hooks/usePortfolioHooks';
 
+const FRAMES = { mobile: 'phone', android: 'phone phone--landscape', phone: 'phone', landscape: 'phone phone--landscape', browser: 'browser' };
+
 const ProjectModal = ({ project, lang, ui, onClose }) => {
   const views = [
     { id: 'video', icon: PlayCircle, label: ui.video },
     { id: 'desktop', icon: Monitor, label: ui.desktop },
     { id: 'mobile', icon: Smartphone, label: ui.mobile },
     { id: 'android', icon: TabletSmartphone, label: ui.android },
-  ].filter((v) => (v.id === 'video' ? !!project.video : (project.shots[v.id] || []).length > 0));
-  const [view, setView] = useState(project.video ? 'video' : views.find((v) => v.id === project.primary)?.id || views[0]?.id || 'desktop');
+  ].filter((v) => (v.id === 'video' ? project.videos?.length > 0 : (project.shots[v.id] || []).length > 0));
+  const [view, setView] = useState(project.videos?.length ? 'video' : views.find((v) => v.id === project.primary)?.id || views[0]?.id || 'desktop');
   const [index, setIndex] = useState(0);
   const touch = useRef(null);
   const dialogRef = useRef(null);
   useLockBody(true);
 
   const list = view === 'video'
-    ? [{ src: project.video.src, poster: project.video.poster, caption: { es: ui.video_caption, en: ui.video_caption } }]
+    ? project.videos.map((v) => ({ ...v, caption: { [lang]: v.frame === 'browser' ? ui.video_caption : ui.video_app_caption } }))
     : project.shots[view] || [];
   const total = list.length;
   const go = useCallback((d) => setIndex((i) => (i + d + total) % total), [total]);
@@ -64,8 +66,8 @@ const ProjectModal = ({ project, lang, ui, onClose }) => {
             <>
               <div className={`stage stage--${view}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
                 {total > 1 && <button className="stage__nav stage__nav--prev" onClick={() => go(-1)} aria-label={ui.prev}><ChevronLeft size={22} /></button>}
-                <div className={{ mobile: 'phone', android: 'phone phone--landscape' }[view] || 'browser'}>
-                  {(view === 'desktop' || view === 'video') && (
+                <div className={view === 'video' ? FRAMES[current.frame] : FRAMES[view] || 'browser'}>
+                  {(view === 'desktop' || (view === 'video' && current.frame === 'browser')) && (
                     <div className="browser__bar" aria-hidden="true"><i /><i /><i /><span>{project.slug}.app</span></div>
                   )}
                   {view === 'video' ? (
@@ -84,7 +86,7 @@ const ProjectModal = ({ project, lang, ui, onClose }) => {
                 <div className={`thumbs thumbs--${view}`}>
                   {list.map((s, i) => (
                     <button key={s.src} className={i === index ? 'is-active' : ''} onClick={() => setIndex(i)} aria-label={s.caption[lang]}>
-                      <img src={s.src} alt="" loading="lazy" />
+                      <img src={s.poster || s.src} alt="" loading="lazy" />
                     </button>
                   ))}
                 </div>
