@@ -1,0 +1,7 @@
+{"slug":"hybrid-quant","shots":[
+ {"name":"01-valoracion","url":"https://desafio-finanzas-livid.vercel.app","wait":4000,"until":"load"},
+ {"name":"02-benchmark","click":["button:has-text('2. Benchmark')"],"click_wait":4000},
+ {"name":"03-pinn","click":["button:has-text('3. PINN')"],"click_wait":4000},
+ {"name":"04-fundamentos","click":["button:has-text('4. Fundamentos')"],"click_wait":3000},
+ {"name":"05-codigo","click":["button:has-text('5. C')"],"click_wait":3000}
+]}

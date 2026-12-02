@@ -1,0 +1,5 @@
+{"slug":"snowy-ventas","storage_origin":"http://localhost:5201/login","storage":{"snowy_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkFkbWluIFNub3d5Iiwicm9sZV9pZCI6MSwiaWF0IjoxNzk2MjIxNjk2LCJleHAiOjE3OTYyNTA0OTZ9.HRwuP9S5XZTarFSnKssuiZMXhGsFWel3Zk5MMtPgFHk","snowy_user":"{\"id\": 1, \"name\": \"Admin Snowy\", \"role_id\": 1}","snowy_theme":"dark"},"steps":[
+ {"goto":"http://localhost:5201/dashboard"},{"wait":2500},{"mark":1},{"wait":1200},{"scroll":500},{"wait":1000},
+ {"click":"text=Venta Directa"},{"wait":2200},{"click":"text=Productos"},{"wait":2200},
+ {"click":"text=Contabilidad"},{"wait":2500},{"scroll":500},{"wait":1200},{"click":"text=Bandeja de Pedidos"},{"wait":2200},
+ {"click":"text=Logs de Acceso"},{"wait":2000}]}

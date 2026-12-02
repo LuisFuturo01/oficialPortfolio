@@ -1,21 +1,24 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, ExternalLink, Github, Lock, Monitor, Smartphone, TabletSmartphone, Users, X, Check } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Github, Lock, Monitor, PlayCircle, Smartphone, TabletSmartphone, Users, X, Check } from 'lucide-react';
 import { useLockBody } from '../hooks/usePortfolioHooks';
 
 const ProjectModal = ({ project, lang, ui, onClose }) => {
   const views = [
+    { id: 'video', icon: PlayCircle, label: ui.video },
     { id: 'desktop', icon: Monitor, label: ui.desktop },
     { id: 'mobile', icon: Smartphone, label: ui.mobile },
     { id: 'android', icon: TabletSmartphone, label: ui.android },
-  ].filter((v) => (project.shots[v.id] || []).length > 0);
-  const [view, setView] = useState(views.find((v) => v.id === project.primary)?.id || views[0]?.id || 'desktop');
+  ].filter((v) => (v.id === 'video' ? !!project.video : (project.shots[v.id] || []).length > 0));
+  const [view, setView] = useState(project.video ? 'video' : views.find((v) => v.id === project.primary)?.id || views[0]?.id || 'desktop');
   const [index, setIndex] = useState(0);
   const touch = useRef(null);
   const dialogRef = useRef(null);
   useLockBody(true);
 
-  const list = project.shots[view] || [];
+  const list = view === 'video'
+    ? [{ src: project.video.src, poster: project.video.poster, caption: { es: ui.video_caption, en: ui.video_caption } }]
+    : project.shots[view] || [];
   const total = list.length;
   const go = useCallback((d) => setIndex((i) => (i + d + total) % total), [total]);
 
@@ -62,10 +65,15 @@ const ProjectModal = ({ project, lang, ui, onClose }) => {
               <div className={`stage stage--${view}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
                 {total > 1 && <button className="stage__nav stage__nav--prev" onClick={() => go(-1)} aria-label={ui.prev}><ChevronLeft size={22} /></button>}
                 <div className={{ mobile: 'phone', android: 'phone phone--landscape' }[view] || 'browser'}>
-                  {view === 'desktop' && (
+                  {(view === 'desktop' || view === 'video') && (
                     <div className="browser__bar" aria-hidden="true"><i /><i /><i /><span>{project.slug}.app</span></div>
                   )}
-                  <img key={current.src} src={current.src} alt={current.caption[lang]} className="stage__img" />
+                  {view === 'video' ? (
+                    <video key={current.src} src={current.src} poster={current.poster} className="stage__img stage__video"
+                      autoPlay muted loop playsInline controls preload="metadata" aria-label={current.caption[lang]} />
+                  ) : (
+                    <img key={current.src} src={current.src} alt={current.caption[lang]} className="stage__img" />
+                  )}
                 </div>
                 {total > 1 && <button className="stage__nav stage__nav--next" onClick={() => go(1)} aria-label={ui.next}><ChevronRight size={22} /></button>}
               </div>

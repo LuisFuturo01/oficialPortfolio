@@ -41,28 +41,41 @@ export const useDynamicTitle = (name) => {
     }, [titles]);
 };
 
-// Hook IntersectionObserver optimizado
-export const useIntersectionObserver = (options = { threshold: 0.1, rootMargin: "0px" }) => {
+// Detector de visibilidad por posición (un único listener compartido).
+// No usa IntersectionObserver porque Chrome descuenta el clip-path propio del elemento,
+// y la animación de revelado parte de un elemento 100 % recortado.
+const watchers = new Set();
+let ticking = false;
+const checkAll = () => {
+    ticking = false;
+    const limit = window.innerHeight * 0.92;
+    watchers.forEach((w) => {
+        const r = w.el.getBoundingClientRect();
+        if (r.top < limit && r.bottom > 0) { w.onVisible(); watchers.delete(w); }
+    });
+    if (!watchers.size) {
+        window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', schedule);
+    }
+};
+function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(checkAll); } }
+
+export const useIntersectionObserver = () => {
     const [isIntersecting, setIntersecting] = useState(false);
     const ref = useRef(null);
 
     useEffect(() => {
-        const currentRef = ref.current;
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) {
-                setIntersecting(true);
-                observer.disconnect(); 
-            }
-        }, options);
-
-        if (currentRef) observer.observe(currentRef);
-
-        return () => {
-            if (currentRef) observer.unobserve(currentRef);
-            observer.disconnect();
-        };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [options.threshold, options.rootMargin]); 
+        const el = ref.current;
+        if (!el) return undefined;
+        const w = { el, onVisible: () => setIntersecting(true) };
+        if (!watchers.size) {
+            window.addEventListener('scroll', schedule, { passive: true });
+            window.addEventListener('resize', schedule);
+        }
+        watchers.add(w);
+        schedule();
+        return () => { watchers.delete(w); };
+    }, []);
 
     return [ref, isIntersecting];
 };

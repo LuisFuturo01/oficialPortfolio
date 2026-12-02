@@ -1,0 +1,5 @@
+{"slug":"cohete-rk4","scheme":"light","shots":[
+ {"name":"01-simulador","url":"http://localhost/umsa/met_num/desafios-finales/cohete-nasa/Simulador%20Cohete%20%E2%80%94%20Euler_Heun_RK4.html","wait":2500,"until":"load"},
+ {"name":"02-altura","scroll":650,"after_wait":1200},
+ {"name":"03-tabla","scroll":1100,"after_wait":1200}
+]}

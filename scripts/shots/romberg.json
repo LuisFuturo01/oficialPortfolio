@@ -1,0 +1,6 @@
+{"slug":"stochastigrid","shots":[
+ {"name":"01-inicio","url":"http://localhost:5320/","wait":2500},
+ {"name":"02-capa-ia","scroll":700,"after_wait":1200},
+ {"name":"03-romberg","scroll":1400,"after_wait":1200},
+ {"name":"04-resultados","scroll":2150,"after_wait":1200}
+]}

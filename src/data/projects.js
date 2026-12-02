@@ -27,6 +27,7 @@ export const CATEGORIES = [
   { id: 'ai', es: 'IA & Datos', en: 'AI & Data' },
   { id: '3d', es: '3D, VR & Juegos', en: '3D, VR & Games' },
   { id: 'mobile', es: 'Apps móviles', en: 'Mobile apps' },
+  { id: 'science', es: 'Ciencia & Métodos numéricos', en: 'Science & Numerical methods' },
 ];
 
 export const projects = [
@@ -352,7 +353,7 @@ export const projects = [
     slug: 'locky',
     primary: 'mobile', // vista que se muestra primero (app corriendo)
     category: 'mobile',
-    featured: false,
+    featured: true,
     year: 2025,
     name: { es: 'Locky — Bóveda de contraseñas', en: 'Locky — Password vault' },
     tagline: {
@@ -755,4 +756,184 @@ export const projects = [
       ['07-formulario', 'Formulario de evaluación', 'Evaluation form'],
     ]),
   },
+
+  // ------------------------------------------------------------------ Métodos numéricos (UMSA)
+  {
+    slug: 'hybrid-quant',
+    category: 'science',
+    featured: true,
+    year: 2026,
+    name: { es: 'Hybrid-Quant Engine — Finanzas cuantitativas', en: 'Hybrid-Quant Engine — Quant finance' },
+    tagline: {
+      es: 'Valoración de opciones con Crank-Nicolson, PCG aprendido y redes PINN, 100 % en el navegador.',
+      en: 'Option pricing with Crank-Nicolson, learned PCG and PINNs, 100% in the browser.',
+    },
+    description: {
+      es: 'Motor cuantitativo híbrido para valorar opciones (Black-Scholes y Heston). Resuelve la EDP con Crank-Nicolson y gradiente conjugado precondicionado, entrena un precondicionador SPAI con una red neuronal y un sustituto PINN de Feynman-Kac. Todo corre en un Web Worker: sin servidor. Incluye Griegas, benchmark de solvers con espectros, fundamentos matemáticos y exportación de código.',
+      en: 'Hybrid quantitative engine to price options (Black-Scholes and Heston). Solves the PDE with Crank-Nicolson and preconditioned conjugate gradient, trains a neural SPAI preconditioner and a Feynman-Kac PINN surrogate. Everything runs in a Web Worker: no server. Includes Greeks, solver benchmark with spectra, math foundations and code export.',
+    },
+    features: {
+      es: ['Black-Scholes analítico vs. Crank-Nicolson PCG', 'Precondicionador aprendido (SPAI neuronal)', 'Sustituto PINN para el modelo de Heston', 'Superficie de precio 3D y panel de Griegas', 'Cálculo en Web Worker, interfaz ES/EN'],
+      en: ['Analytic Black-Scholes vs. Crank-Nicolson PCG', 'Learned preconditioner (neural SPAI)', 'PINN surrogate for the Heston model', '3D price surface and Greeks panel', 'Web Worker computation, ES/EN UI'],
+    },
+    stack: ['React', 'TypeScript', 'Tailwind', 'Web Workers', 'Redes neuronales', 'Métodos numéricos'],
+    links: { github: `${GH}/desafio-finanzas`, demo: 'https://desafio-finanzas-livid.vercel.app' },
+    shots: shots('hybrid-quant', [
+      ['01-valoracion', 'Laboratorio de valoración con superficie de precio', 'Pricing lab with price surface'],
+      ['02-benchmark', 'Benchmark de solvers: convergencia y espectros', 'Solver benchmark: convergence and spectra'],
+      ['03-pinn', 'Red PINN y física de Feynman-Kac', 'PINN network and Feynman-Kac physics'],
+      ['04-fundamentos', 'Fundamentos matemáticos', 'Math foundations'],
+      ['05-codigo', 'Código y exportación', 'Code and export'],
+    ]),
+  },
+  {
+    slug: 'agua-segura-edo',
+    category: 'science',
+    featured: false,
+    year: 2026,
+    name: { es: 'Agua Segura — EDO con Heun y RK4', en: 'Safe Water — ODE with Heun and RK4' },
+    tagline: {
+      es: '¿Cuándo es seguro beber el agua del tanque comunitario? Modelado y simulación numérica.',
+      en: 'When is the community tank water safe to drink? Modeling and numerical simulation.',
+    },
+    description: {
+      es: 'Modela con una ecuación diferencial la dilución de un contaminante en el tanque de una comunidad rural y la resuelve con Heun, Runge-Kutta 4 y la solución analítica para responder en cuántas horas la concentración es segura. Datos editables en vivo, comparación de pasos, errores, tabla paso a paso y reportes exportables (PDF, JSON, CSV). Probado con tests en Node.js.',
+      en: 'Models the dilution of a contaminant in a rural community tank with a differential equation and solves it with Heun, Runge-Kutta 4 and the analytic solution to answer in how many hours the concentration is safe. Live editable data, step comparison, errors, step-by-step table and exportable reports (PDF, JSON, CSV). Tested with Node.js.',
+    },
+    features: {
+      es: ['Heun y RK4 frente a la solución exacta', 'Cálculo en vivo al teclear', 'Reportes PDF / JSON / CSV', 'Tests automatizados sin dependencias'],
+      en: ['Heun and RK4 vs. the exact solution', 'Live computation while typing', 'PDF / JSON / CSV reports', 'Dependency-free automated tests'],
+    },
+    stack: ['JavaScript', 'Chart.js', 'Node.js', 'Métodos numéricos'],
+    links: { github: `${GH}/edo-proyecto`, demo: 'https://edo-proyecto.vercel.app' },
+    shots: shots('agua-segura-edo', [
+      ['01-respuesta', 'Respuesta: 23.03 h para agua segura', 'Answer: 23.03 h to safe water'],
+      ['02-grafico', 'Concentración en el tanque: Heun, RK4 y exacta', 'Tank concentration: Heun, RK4 and exact'],
+      ['03-tabla', 'Errores e interpretación automática', 'Errors and automatic interpretation'],
+      ['04-comparacion', 'Comparación de tamaños de paso', 'Step size comparison'],
+    ]),
+  },
+  {
+    slug: 'kero-tiwanaku',
+    category: 'science',
+    featured: true,
+    year: 2026,
+    name: { es: 'Kero Tiwanaku — Reconstrucción con splines', en: 'Tiwanaku Kero — Spline reconstruction' },
+    tagline: {
+      es: 'Reconstrucción digital de un vaso ceremonial roto con visión artificial y splines cúbicos.',
+      en: 'Digital reconstruction of a broken ceremonial vessel with computer vision and cubic splines.',
+    },
+    description: {
+      es: 'Reconstruye la zona faltante de un kero (vaso ceremonial Tiwanaku) partido en dos. OpenCV separa la pieza del fondo y detecta los bordes de fractura columna por columna; splines cúbicos naturales interpolan la silueta y, en cada columna, otro spline interpola el color entre ambos fragmentos. El resultado se anima en 3D: cada fotograma sale del modelo matemático, nada se dibuja a mano.',
+      en: 'Rebuilds the missing area of a Tiwanaku kero (ceremonial vessel) broken in two. OpenCV separates the piece from the background and detects the fracture edges column by column; natural cubic splines interpolate the silhouette and, in each column, another spline interpolates the color between both fragments. The result is animated in 3D: every frame comes from the math model, nothing is hand-drawn.',
+    },
+    features: {
+      es: ['Segmentación y bordes con OpenCV', 'Splines cúbicos naturales (continuidad C²)', 'Interpolación de color por columna', 'Animación 3D generada por el modelo'],
+      en: ['Segmentation and edges with OpenCV', 'Natural cubic splines (C² continuity)', 'Per-column color interpolation', 'Model-generated 3D animation'],
+    },
+    stack: ['Python', 'OpenCV', 'NumPy', 'SciPy', 'Matplotlib'],
+    links: { github: `${GH}/kero-tiwanaku-splines` },
+    shots: shots('kero-tiwanaku', [
+      ['g02-kero-reconstruido', 'Kero reconstruido digitalmente', 'Digitally rebuilt kero', { mobile: false }],
+      ['g01-kero-roto', 'Pieza original rota en dos fragmentos', 'Original piece broken in two', { mobile: false }],
+      ['f000035', 'OpenCV mide los bordes de fractura', 'OpenCV measures the fracture edges', { mobile: false }],
+      ['f000100', 'Continuidad del spline en cada nodo', 'Spline continuity at each node', { mobile: false }],
+      ['f000130', 'Sistema tridiagonal de los puntos de control', 'Tridiagonal system of the control points', { mobile: false }],
+      ['f000150', 'Relleno de color columna por columna', 'Column-by-column color fill', { mobile: false }],
+      ['f000215', 'Animación final generada por el modelo', 'Final model-generated animation', { mobile: false }],
+      ['f000008', 'Presentación de la pieza', 'Piece overview', { mobile: false }],
+    ]),
+  },
+  {
+    slug: 'stochastigrid',
+    category: 'science',
+    featured: false,
+    year: 2026,
+    name: { es: 'StochastiGrid — IA + Romberg', en: 'StochastiGrid — AI + Romberg' },
+    tagline: {
+      es: 'Balance de redes eléctricas renovables integrando curvas de IA con cuadratura de Romberg.',
+      en: 'Renewable grid balancing by integrating AI curves with Romberg quadrature.',
+    },
+    description: {
+      es: 'Demostración interactiva de despacho de baterías (BESS): una capa estocástica (Ornstein-Uhlenbeck y Bi-LSTM) produce curvas continuas de potencia neta y la cuadratura de Romberg las integra con extrapolación de Richardson, logrando error 10⁻⁷ con 17 evaluaciones frente a 256 del trapecio. Incluye simulador de despacho y el algoritmo en TypeScript.',
+      en: 'Interactive battery dispatch (BESS) demo: a stochastic layer (Ornstein-Uhlenbeck and Bi-LSTM) produces continuous net-power curves and Romberg quadrature integrates them with Richardson extrapolation, reaching 10⁻⁷ error with 17 evaluations vs. 256 for trapezoid. Includes a dispatch simulator and the TypeScript algorithm.',
+    },
+    features: {
+      es: ['Cuadratura de Romberg con Richardson', 'Comparación de costo vs. trapecio', 'Simulador interactivo de despacho BESS'],
+      en: ['Romberg quadrature with Richardson', 'Cost comparison vs. trapezoid', 'Interactive BESS dispatch simulator'],
+    },
+    stack: ['React', 'TypeScript', 'Vite', 'Métodos numéricos'],
+    links: { github: `${GH}/stochastigrid-romberg` },
+    shots: shots('stochastigrid', [
+      ['01-inicio', 'StochastiGrid: IA y cuadratura de Romberg', 'StochastiGrid: AI and Romberg quadrature'],
+      ['02-capa-ia', 'Capa estocástica de IA', 'Stochastic AI layer'],
+      ['03-romberg', 'Motor de integración de Romberg', 'Romberg integration engine'],
+      ['04-resultados', 'Simulador de despacho y algoritmo', 'Dispatch simulator and algorithm'],
+    ]),
+  },
+  {
+    slug: 'cohete-rk4',
+    category: 'science',
+    featured: false,
+    year: 2026,
+    name: { es: 'Simulador de cohete — Euler, Heun y RK4', en: 'Rocket simulator — Euler, Heun and RK4' },
+    tagline: {
+      es: 'Ascenso de un cohete con empuje, gravedad y resistencia, comparando 3 métodos numéricos.',
+      en: 'Rocket ascent with thrust, gravity and drag, comparing 3 numerical methods.',
+    },
+    description: {
+      es: 'Simula el lanzamiento vertical de un cohete experimental resolviendo su ecuación de movimiento con Euler, Heun y Runge-Kutta 4 frente a la solución analítica. Parámetros editables (masa, empuje, gravedad, resistencia, paso), gráficas de velocidad y altura, errores por método y tabla de iteraciones.',
+      en: 'Simulates the vertical launch of an experimental rocket by solving its equation of motion with Euler, Heun and Runge-Kutta 4 against the analytic solution. Editable parameters (mass, thrust, gravity, drag, step), velocity and altitude charts, errors per method and iteration table.',
+    },
+    features: {
+      es: ['Euler, Heun y RK4 vs. analítica', 'Velocidad terminal y errores por método', 'Tabla de iteraciones exportable'],
+      en: ['Euler, Heun and RK4 vs. analytic', 'Terminal velocity and per-method errors', 'Exportable iteration table'],
+    },
+    stack: ['JavaScript', 'Chart.js', 'HTML', 'Métodos numéricos'],
+    links: { github: `${GH}/desafio-cohete-nasa` },
+    shots: shots('cohete-rk4', [
+      ['01-simulador', 'Parámetros y velocidad vs. tiempo', 'Parameters and velocity vs. time'],
+      ['02-altura', 'Altura del cohete por método', 'Rocket altitude per method'],
+      ['03-tabla', 'Tabla de iteraciones', 'Iteration table'],
+    ]),
+  },
+  {
+    slug: 'desafio-financiero',
+    category: 'science',
+    featured: false,
+    year: 2026,
+    name: { es: 'Planificación financiera — Métodos numéricos', en: 'Financial planning — Numerical methods' },
+    tagline: {
+      es: 'Auditoría de errores, series de Taylor y sistemas lineales aplicados a una fintech.',
+      en: 'Error auditing, Taylor series and linear systems applied to a fintech.',
+    },
+    description: {
+      es: 'Plataforma interactiva para un caso de banca digital: audita errores absolutos y relativos de los recursos por área, pronostica un fondo con series de Taylor, resuelve los flujos entre departamentos con factorización LU, Jacobi y Gauss-Seidel (3×3 y 4×4), muestra cada paso y diagnostica el condicionamiento ante perturbaciones. Escenarios precargados, modo oscuro e impresión de reporte.',
+      en: 'Interactive platform for a digital-banking case: audits absolute and relative errors per area, forecasts a fund with Taylor series, solves interdepartmental flows with LU factorization, Jacobi and Gauss-Seidel (3×3 and 4×4), shows every step and diagnoses conditioning under perturbations. Preloaded scenarios, dark mode and report printing.',
+    },
+    features: {
+      es: ['LU, Jacobi y Gauss-Seidel paso a paso', 'Series de Taylor con error de truncamiento', 'Diagnóstico de mal condicionamiento', '8 escenarios precargados'],
+      en: ['Step-by-step LU, Jacobi and Gauss-Seidel', 'Taylor series with truncation error', 'Ill-conditioning diagnosis', '8 preloaded scenarios'],
+    },
+    stack: ['HTML', 'CSS', 'JavaScript', 'Métodos numéricos'],
+    links: { github: `${GH}/desafio2_met_num`, demo: 'https://desafio2-met-num.vercel.app' },
+    shots: shots('desafio-financiero', [
+      ['01-enunciado', 'Caso de aplicación financiera', 'Financial application case'],
+      ['02-errores', 'Auditoría de errores', 'Error auditing'],
+      ['03-taylor', 'Pronóstico con series de Taylor', 'Taylor series forecast'],
+      ['04-sistemas', 'Sistemas lineales 3×3 y 4×4', '3×3 and 4×4 linear systems'],
+      ['05-pasos', 'Factorización LU paso a paso', 'Step-by-step LU factorization'],
+      ['06-diagnostico', 'Diagnóstico de sensibilidad', 'Sensitivity diagnosis'],
+    ]),
+  },
 ];
+
+// Mini-demos en video (WebM VP9, grabadas con scripts/record_demo.py)
+const VIDEOS = new Set([
+  'snowy-ventas', 'zequitex-ecommerce', 'cotizador-zequitex', 'gestion-universitaria', 'dental-crm', 'radioguard',
+  'ajedrez-3d', 'campus-3d', 'catalogo-interactivo', 'shaffer-laws', 'pizarra-tactica', 'poisson', 'integrales',
+  'hybrid-quant', 'agua-segura-edo', 'kero-tiwanaku', 'stochastigrid', 'cohete-rk4', 'desafio-financiero',
+]);
+projects.forEach((p) => {
+  if (VIDEOS.has(p.slug)) p.video = { src: `/projects/${p.slug}/demo.webm`, poster: `/projects/${p.slug}/demo-poster.webp` };
+});

@@ -81,7 +81,7 @@ const ProjectsPage = ({ content, lang }) => {
         {list.length ? (
           <div className="projects-grid">
             {list.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 3) * 60}>
+              <Reveal key={`${cat}-${q}-${p.slug}`} delay={(i % 3) * 60}>
                 <ProjectCard project={p} lang={lang} ui={ui} onOpen={open} />
               </Reveal>
             ))}

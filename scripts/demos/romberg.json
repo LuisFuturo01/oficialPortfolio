@@ -1,0 +1,2 @@
+{"slug":"stochastigrid","steps":[{"goto":"http://localhost:5320/"},{"wait":2000},{"mark":1},{"wait":1000},
+ {"scroll":600},{"wait":1500},{"scroll":700},{"wait":1500},{"scroll":700},{"wait":1500},{"scroll":700},{"wait":1500}]}

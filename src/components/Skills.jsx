@@ -77,7 +77,7 @@ const SkillsSection = ({ content, lang, compact = false }) => {
         )}
 
         {visible.map((g) => (
-          <div key={g.id} className="skill-group">
+          <div key={`${tab}-${g.id}`} className="skill-group">
             <Reveal className="skill-group__title">
               <span className="skill-group__icon"><Icon name={g.icon} size={18} /></span>
               <h3>{g.title[lang]}</h3>

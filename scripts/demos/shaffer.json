@@ -1,0 +1,2 @@
+{"slug":"shaffer-laws","steps":[{"goto":"http://localhost:4321/"},{"wait":2500},{"mark":1},{"wait":1200},{"scroll":700},{"wait":1200},{"scroll":800},{"wait":1200},
+ {"goto":"http://localhost:4321/services"},{"wait":2000},{"scroll":500},{"wait":1200},{"goto":"http://localhost:4321/blog"},{"wait":2200},{"goto":"http://localhost:4321/contact"},{"wait":2200}]}

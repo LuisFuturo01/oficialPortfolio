@@ -1,0 +1,6 @@
+{"slug":"agua-segura-edo","scheme":"light","shots":[
+ {"name":"01-respuesta","url":"https://edo-proyecto.vercel.app","wait":3500,"until":"load"},
+ {"name":"02-grafico","scroll":700,"after_wait":1500},
+ {"name":"03-tabla","scroll":1500,"after_wait":1500},
+ {"name":"04-comparacion","scroll":2300,"after_wait":1500}
+]}

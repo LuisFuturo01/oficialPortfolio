@@ -1,0 +1,6 @@
+{"slug":"pizarra-tactica","steps":[{"goto":"http://localhost/PersonalProjects/soccer/"},{"wait":2000},{"mark":1},{"wait":800},
+ {"dragsel":[".piece.teamB >> nth=9",60,-160]},{"wait":500},{"dragsel":[".piece.teamB >> nth=10",-40,-200]},{"wait":500},
+ {"click":"#btnMode"},{"wait":800},
+ {"dragsel":[".piece.teamB >> nth=9",40,-150]},{"wait":400},{"dragsel":[".piece.teamB >> nth=10",-80,-140]},{"wait":400},
+ {"dragsel":[".piece.teamB >> nth=6",-60,-120]},{"wait":400},{"dragsel":[".piece.teamB >> nth=7",90,-130]},{"wait":400},
+ {"click":".btn-play"},{"wait":4500}]}

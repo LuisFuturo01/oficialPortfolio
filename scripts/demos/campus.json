@@ -1,0 +1,2 @@
+{"slug":"campus-3d","steps":[{"goto":"http://localhost:5207/"},{"wait":4000},{"mark":1},{"wait":2500},
+ {"mouse":[[700,400],[400,420],[300,420]]},{"wait":800},{"click":".tour-arrow.right"},{"wait":3000},{"click":".tour-arrow.right"},{"wait":3000},{"click":".tour-rooms button >> nth=4"},{"wait":3500}]}

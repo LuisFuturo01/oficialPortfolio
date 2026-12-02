@@ -1,8 +1,12 @@
-import React from 'react';
-import { ArrowUpRight, Github, Images, Lock, Monitor, Smartphone, TabletSmartphone, Users } from 'lucide-react';
+import React, { useRef } from 'react';
+import { ArrowUpRight, Github, Images, Lock, Monitor, PlayCircle, Smartphone, TabletSmartphone, Users } from 'lucide-react';
 import { Tilt } from './Effects';
 
 const ProjectCard = ({ project, lang, ui, onOpen, large = false }) => {
+  const videoRef = useRef(null);
+  // Vista previa: el video solo se descarga y reproduce al pasar el mouse
+  const play = () => { const v = videoRef.current; if (v) { v.preload = 'auto'; v.play().catch(() => {}); } };
+  const stop = () => { const v = videoRef.current; if (v) { v.pause(); v.currentTime = 0; } };
   const android = project.shots.android || [];
   const preferred = project.primary && (project.shots[project.primary] || [])[0];
   const cover = preferred || project.shots.desktop[0] || android[0] || project.shots.mobile[0];
@@ -13,7 +17,13 @@ const ProjectCard = ({ project, lang, ui, onOpen, large = false }) => {
   return (
     <Tilt className="project-tilt" max={6}>
     <article className={`project-card ${large ? 'project-card--large' : ''}`}>
-      <button className="project-card__media" onClick={() => onOpen(project)} aria-label={`${ui.details}: ${project.name[lang]}`}>
+      <button className="project-card__media" onClick={() => onOpen(project)} onPointerEnter={play} onPointerLeave={stop} aria-label={`${ui.details}: ${project.name[lang]}`}>
+        {project.video && (
+          <>
+            <video ref={videoRef} className="project-card__video" src={project.video.src} muted loop playsInline preload="none" aria-hidden="true" />
+            <span className="project-card__badge-video"><PlayCircle size={13} /> {ui.video}</span>
+          </>
+        )}
         {cover ? (
           <>
             <img src={cover.src} alt={cover.caption[lang]} loading="lazy" className={portrait ? 'is-portrait' : ''} />

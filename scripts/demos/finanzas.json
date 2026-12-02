@@ -1,0 +1,4 @@
+{"slug":"hybrid-quant","steps":[{"goto":"https://desafio-finanzas-livid.vercel.app"},{"wait":3500},{"mark":1},{"wait":1200},
+ {"click":"button:has-text('Put')"},{"wait":1800},{"click":"button:has-text('Call')"},{"wait":1200},
+ {"click":"button:has-text('2. Benchmark')"},{"wait":3500},{"click":"button:has-text('3. PINN')"},{"wait":3500},
+ {"click":"button:has-text('4. Fundamentos')"},{"wait":2500},{"scroll":500},{"wait":1500},{"click":"button:has-text('1. Lab')"},{"wait":2000}]}

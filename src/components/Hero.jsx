@@ -2,9 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown, FileText, Github, Linkedin, MapPin, MessageCircle } from 'lucide-react';
 import { Marquee, Reveal, Typewriter } from './UI';
-import { Magnetic, ParticleField, Tilt } from './Effects';
+import { Magnetic, ParticleField } from './Effects';
+import TechPortrait from './TechPortrait';
 import { projects } from '../data/projects';
-import profileimg from '../assets/images/profile.jpeg';
 
 const TECH = ['React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'Python', 'FastAPI', 'TensorFlow', 'OpenCV', 'Flutter', 'Kotlin', 'Three.js', 'MySQL', 'PostgreSQL', 'Docker', 'Claude Code', 'Astro', 'Tailwind'];
 
@@ -54,16 +54,9 @@ const HeroSection = ({ content }) => {
           </Reveal>
         </div>
 
-        <Reveal delay={200} className="hero__visual">
-          <Tilt className="hero__tilt" max={14}>
-            <div className="hero__orbit" aria-hidden="true">
-              <span /><span /><span />
-            </div>
-            <div className="hero__photo">
-              <img src={profileimg} alt={me.name} width="420" height="420" />
-            </div>
-          </Tilt>
-        </Reveal>
+        <div className="hero__visual">
+          <TechPortrait alt={me.name} />
+        </div>
       </div>
 
       <div className="container">

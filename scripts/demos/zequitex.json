@@ -1,0 +1,4 @@
+{"slug":"zequitex-ecommerce","scheme":"light","steps":[{"goto":"http://localhost:3100/"},{"wait":4000},{"mark":1},{"wait":1200},{"scroll":700},{"wait":1000},{"scroll":800},{"wait":1000},
+ {"goto":"http://localhost:3100/productos"},{"wait":2500},{"click":"button:has-text('Gorras')"},{"wait":1500},{"type":["input[placeholder*='Buscar']","bolivia"]},{"wait":1500},
+ {"goto":"http://localhost:3100/productos/25"},{"wait":2500},{"click":"button[aria-label='Más']"},{"wait":500},{"click":"button[aria-label='Más']"},{"wait":600},
+ {"click":"button:has-text('Agregar al carrito')"},{"wait":3000},{"scroll":300},{"wait":1500}]}

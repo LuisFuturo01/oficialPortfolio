@@ -1,0 +1,4 @@
+{"slug":"gestion-universitaria","scheme":"light","steps":[{"goto":"http://localhost:5203/login"},{"wait":1500},{"mark":1},{"wait":600},
+ {"type":["form input >> nth=0","cmendozaq"]},{"type":["form input >> nth=1","123456"]},{"click":"button[type=submit]"},{"wait":2500},
+ {"click":"text=Usuarios y Roles"},{"wait":2000},{"click":"text=Oferta Académica"},{"wait":2200},{"scroll":500},{"wait":1000},
+ {"click":"text=Inscripciones"},{"wait":2000},{"click":"text=Reportes y Estadísticas"},{"wait":2500},{"click":"text=Apertura / Cierre"},{"wait":2200}]}

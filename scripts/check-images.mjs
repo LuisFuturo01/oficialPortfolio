@@ -10,6 +10,10 @@ for (const p of projects) for (const kind of ['desktop', 'mobile', 'android']) f
   used.add(s.src);
   if (!existsSync(join(pub, s.src))) { missing++; console.log('FALTA', s.src); }
 }
+for (const p of projects) if (p.video) for (const f of [p.video.src, p.video.poster]) {
+  used.add(f);
+  if (!existsSync(join(pub, f))) { missing++; console.log('FALTA', f); }
+}
 const extra = [];
 for (const d of readdirSync(join(pub, 'projects'))) for (const f of readdirSync(join(pub, 'projects', d))) {
   const rel = `/projects/${d}/${f}`;

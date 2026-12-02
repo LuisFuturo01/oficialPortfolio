@@ -1,0 +1,8 @@
+{"slug":"desafio-financiero","scheme":"light","shots":[
+ {"name":"01-enunciado","url":"https://desafio2-met-num.vercel.app","wait":3500,"until":"load"},
+ {"name":"02-errores","click":["text=1. Errores"],"click_wait":2500},
+ {"name":"03-taylor","click":["text=2. Taylor"],"click_wait":2500},
+ {"name":"04-sistemas","click":["text=3. Sistemas Lineales"],"click_wait":2500},
+ {"name":"05-pasos","click":["text=4. Pasos y Operaciones"],"click_wait":2500},
+ {"name":"06-diagnostico","click":["text=5. Diagn"],"click_wait":2500}
+]}
