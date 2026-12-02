@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, X, MessageCircle } from 'lucide-react';
+import CvButton from './CvButton';
 
 const Navbar = ({ content, isDark, setIsDark, lang, setLang }) => {
   const [open, setOpen] = useState(false);
@@ -39,6 +40,7 @@ const Navbar = ({ content, isDark, setIsDark, lang, setLang }) => {
           <button className="icon-btn" onClick={() => setIsDark(!isDark)} aria-label={isDark ? 'Modo claro' : 'Modo oscuro'}>
             {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
+          <CvButton ui={content.ui} compact />
           <a className="btn btn--primary btn--sm navbar__cta" href={content.personal_data.links.whatsapp} target="_blank" rel="noopener noreferrer">
             <MessageCircle size={16} /> {content.ui.hire}
           </a>
@@ -54,6 +56,7 @@ const Navbar = ({ content, isDark, setIsDark, lang, setLang }) => {
             {s.label}
           </NavLink>
         ))}
+        <CvButton ui={content.ui} block />
         <a className="btn btn--primary" href={content.personal_data.links.whatsapp} target="_blank" rel="noopener noreferrer">
           <MessageCircle size={18} /> {content.ui.hire}
         </a>

@@ -1,10 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown, FileText, Github, Linkedin, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowRight, ChevronDown, Github, Linkedin, MapPin, MessageCircle } from 'lucide-react';
 import { Marquee, Reveal, Typewriter } from './UI';
 import { Magnetic, ParticleField } from './Effects';
 import TechPortrait from './TechPortrait';
 import { projects } from '../data/projects';
+import CvButton from './CvButton';
 
 const TECH = ['React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'Python', 'FastAPI', 'TensorFlow', 'OpenCV', 'Flutter', 'Kotlin', 'Three.js', 'MySQL', 'PostgreSQL', 'Docker', 'Claude Code', 'Astro', 'Tailwind'];
 
@@ -40,6 +41,9 @@ const HeroSection = ({ content }) => {
                 </Link>
               </Magnetic>
               <Magnetic>
+                <CvButton ui={ui} />
+              </Magnetic>
+              <Magnetic>
                 <a href={me.links.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn--ghost btn--lg">
                   <MessageCircle size={18} /> {ui.hire}
                 </a>
@@ -49,7 +53,6 @@ const HeroSection = ({ content }) => {
               <span><MapPin size={15} /> {me.location}</span>
               <a href={me.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={16} /> GitHub</a>
               <a href={me.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={16} /> LinkedIn</a>
-              <Link to="/cv"><FileText size={16} /> {ui.view_cv}</Link>
             </div>
           </Reveal>
         </div>

@@ -28,6 +28,7 @@ export const portfolioData = {
     ui: {
       status: 'Disponible para nuevos proyectos',
       view_cv: 'Ver CV',
+      cv_hint: '1 página · PDF',
       hire: 'Cotiza tu proyecto',
       see_projects: 'Ver proyectos',
       see_all: 'Ver todos los proyectos',
@@ -124,10 +125,12 @@ export const portfolioData = {
     certificates: {
       eyebrow: 'certificados',
       title: 'Formación y reconocimientos',
-      sub: 'Títulos, experiencia laboral, hackatones y cursos verificables. Toca un certificado para verlo en grande o descarga el PDF completo.',
+      sub: 'Títulos, experiencia laboral, hackatones y cursos verificables. Toca un certificado para verlo en grande o mira todos juntos.',
       highlight: 'Destacado',
-      open_pdf: 'Ver PDF completo',
+      open_pdf: 'Ver todos los certificados',
       download_pdf: 'Descargar PDF',
+      viewer_title: 'Todos mis certificados',
+      viewer_hint: 'Desplázate para ver cada certificado',
     },
     cvPage: {
       eyebrow: 'Currículum',
@@ -181,6 +184,7 @@ export const portfolioData = {
     ui: {
       status: 'Available for new projects',
       view_cv: 'View CV',
+      cv_hint: '1 page · PDF',
       hire: 'Get a quote',
       see_projects: 'See projects',
       see_all: 'See all projects',
@@ -277,10 +281,12 @@ export const portfolioData = {
     certificates: {
       eyebrow: 'certificates',
       title: 'Education & recognition',
-      sub: 'Degrees, work experience, hackathons and verifiable courses. Tap a certificate to enlarge it or download the full PDF.',
+      sub: 'Degrees, work experience, hackathons and verifiable courses. Tap a certificate to enlarge it or browse them all at once.',
       highlight: 'Featured',
-      open_pdf: 'Open full PDF',
+      open_pdf: 'View all certificates',
       download_pdf: 'Download PDF',
+      viewer_title: 'All my certificates',
+      viewer_hint: 'Scroll to see each certificate',
     },
     cvPage: {
       eyebrow: 'Résumé',

@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import emailjs from 'emailjs-com';
 import { Github, Instagram, Linkedin, Mail, MessageCircle, Send } from 'lucide-react';
 import { Reveal, SectionHeader } from './UI';
+import CvButton from './CvButton';
 
 const ContactSection = ({ content }) => {
   const form = useRef();
@@ -30,6 +31,7 @@ const ContactSection = ({ content }) => {
         <SectionHeader eyebrow={contact.eyebrow} title={contact.title} sub={contact.subtitle} />
         <div className="contact">
           <Reveal className="contact__channels">
+            <CvButton ui={content.ui} block />
             {channels.map(({ icon, label, value, href, cls }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={`channel channel--${cls}`}>
                 <span className="channel__icon">{React.createElement(icon, { size: 20 })}</span>

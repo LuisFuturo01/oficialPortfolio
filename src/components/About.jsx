@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom';
 import React from 'react';
-import { FileText, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { Icon, Reveal } from './UI';
+import CvButton from './CvButton';
 
 const AboutMe = ({ content, page = false }) => {
   const { about, ui, personal_data: me } = content;
@@ -34,7 +34,7 @@ const AboutMe = ({ content, page = false }) => {
             ))}
           </Reveal>
           <Reveal delay={200} className="hero__actions">
-            <Link to="/cv" className="btn btn--primary"><FileText size={16} /> {ui.view_cv}</Link>
+            <CvButton ui={ui} />
             <a href={me.links.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn--ghost"><MessageCircle size={16} /> {ui.hire}</a>
           </Reveal>
         </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
 import { Icon, Reveal, SectionHeader } from './UI';
+import CvButton from './CvButton';
 
 export const Process = ({ content }) => {
   const { process, why } = content;
@@ -45,9 +46,12 @@ export const CTA = ({ content }) => (
           <h2>{content.cta.title}</h2>
           <p>{content.cta.sub}</p>
         </div>
-        <a className="btn btn--light btn--lg" href={content.personal_data.links.whatsapp} target="_blank" rel="noopener noreferrer">
-          <MessageCircle size={18} /> {content.cta.btn}
-        </a>
+        <div className="cta__actions">
+          <a className="btn btn--light btn--lg" href={content.personal_data.links.whatsapp} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={18} /> {content.cta.btn}
+          </a>
+          <CvButton ui={content.ui} className="btn--cv-on-grad" />
+        </div>
       </Reveal>
     </div>
   </section>

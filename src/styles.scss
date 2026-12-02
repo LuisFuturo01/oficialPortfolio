@@ -175,7 +175,7 @@ p { margin: 0; }
 }
 .lang-btn { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; }
 .brand {
-  font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; white-space: nowrap; @include sm { font-size: 1.05rem; }
   transition: color 0.2s;
   &:hover { color: var(--accent); }
 }
@@ -747,3 +747,51 @@ p { margin: 0; }
 }
 @keyframes hintNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-row__hint svg { animation: none; } }
+
+// ---------------------------------------------------------------- visor de todos los certificados
+.cert-viewer {
+  position: fixed; inset: 0; z-index: 130; display: flex; flex-direction: column; background: #05070d; animation: fadeIn 0.2s ease;
+  &__bar {
+    display: flex; align-items: center; gap: 10px; padding: 12px clamp(12px, 3vw, 28px); border-bottom: 1px solid var(--border);
+    background: var(--surface-solid);
+    > div { flex: 1; min-width: 0; display: flex; flex-direction: column; strong { color: var(--text); } span { color: var(--text-2); font-size: 0.82rem; } }
+  }
+  &__pages { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 24px 12px 60px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  &__page {
+    margin: 0; width: min(900px, 100%); display: flex; flex-direction: column; gap: 10px;
+    img { width: 100%; height: auto; border-radius: 8px; background: #fff center / cover no-repeat; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+    figcaption { color: #e6ebf5; font-weight: 600; font-size: 0.95rem;
+      span { display: inline-grid; place-items: center; min-width: 26px; height: 22px; margin-right: 6px; padding: 0 6px; border-radius: 999px; background: var(--grad); color: #04110c; font-size: 0.75rem; }
+      small { display: block; margin-top: 2px; color: #a7b0c2; font-weight: 400; } }
+  }
+}
+
+// ---------------------------------------------------------------- botón destacado "Ver CV"
+.btn--cv {
+  position: relative; overflow: hidden; gap: 12px; text-align: left; color: #fff;
+  background: linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
+              linear-gradient(120deg, #fbbf24, #f472b6, #a78bfa, #fbbf24) border-box;
+  border: 2px solid transparent; background-size: 100% 100%, 300% 100%;
+  box-shadow: 0 10px 30px -10px rgba(251, 191, 36, 0.55);
+  animation: cvBorder 6s linear infinite;
+  &.btn--lg { padding: 10px 24px 10px 10px; }
+  &__icon { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; color: #1a1005;
+    background: linear-gradient(135deg, #fde68a, #fbbf24 50%, #f472b6); box-shadow: 0 0 18px rgba(251, 191, 36, 0.55); }
+  &__text { display: flex; flex-direction: column; line-height: 1.15;
+    strong { font-size: 1.05rem; color: var(--text); } small { font-size: 0.74rem; font-weight: 500; color: var(--text-2); letter-spacing: 0.04em; } }
+  // brillo que cruza el botón cada pocos segundos
+  &::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent); animation: cvShine 4.5s ease-in-out 1.5s infinite; }
+  &:hover { box-shadow: 0 14px 38px -10px rgba(251, 191, 36, 0.8); }
+  &.btn--block { justify-content: flex-start; }
+}
+.btn--cv-compact { padding: 4px 12px 4px 4px; gap: 6px; font-size: 0.85rem; font-weight: 700;
+  .btn--cv__icon { width: 28px; height: 28px; } span:last-child { color: var(--text); } }
+// dentro de la franja de color (CTA) va sobre fondo oscuro translúcido
+.btn--cv-on-grad { background: linear-gradient(rgba(6, 8, 15, 0.55), rgba(6, 8, 15, 0.55)) padding-box,
+  linear-gradient(120deg, #fde68a, #fff, #fde68a) border-box; .btn--cv__text strong { color: #fff; } .btn--cv__text small { color: rgba(255, 255, 255, 0.8); } }
+.cta__actions { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; @include md { width: 100%; flex-direction: column; } }
+.contact__channels > .btn--cv { margin-bottom: 4px; }
+@keyframes cvBorder { to { background-position: 0 0, 300% 0; } }
+@keyframes cvShine { 0% { left: -60%; } 40%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .btn--cv, .btn--cv::after { animation: none; } }

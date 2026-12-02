@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Github, Instagram, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import CvButton from './CvButton';
 
 const Footer = ({ content }) => {
   const { personal_data: me, footer, sections } = content;
@@ -14,6 +15,7 @@ const Footer = ({ content }) => {
         <nav className="footer__nav" aria-label="Footer">
           {Object.entries(sections).map(([k, s]) => <Link key={k} to={s.path}>{s.label}</Link>)}
         </nav>
+        <CvButton ui={content.ui} />
         <div className="footer__social">
           <a href={me.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={18} /></a>
           <a href={me.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>

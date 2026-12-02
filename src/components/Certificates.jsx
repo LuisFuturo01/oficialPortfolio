@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Award, ChevronLeft, ChevronRight, Download, ExternalLink, Maximize2, X } from 'lucide-react';
+import { Award, ChevronLeft, ChevronRight, Download, Images, Maximize2, X } from 'lucide-react';
 import { CERT_GROUPS, CERT_PDF, certificates } from '../data/certificates';
 import { useLockBody } from '../hooks/usePortfolioHooks';
 import { Reveal, SectionHeader } from './UI';
@@ -32,12 +32,42 @@ const Lightbox = ({ cert, lang, ui, onClose, onPrev, onNext }) => {
   );
 };
 
+// Visor de todos los certificados: las páginas del PDF como imágenes en scroll (se ve igual en cualquier celular)
+const AllViewer = ({ lang, t, ui, onClose }) => {
+  useLockBody(true);
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  return createPortal(
+    <div className="cert-viewer" role="dialog" aria-modal="true" aria-label={t.viewer_title}>
+      <header className="cert-viewer__bar">
+        <div><strong>{t.viewer_title}</strong><span>{certificates.length} · {t.viewer_hint}</span></div>
+        <a className="btn btn--primary btn--sm" href={CERT_PDF} download="Certificados_Luis_Zeballos.pdf"><Download size={15} /> {t.download_pdf}</a>
+        <button className="icon-btn" onClick={onClose} aria-label={ui.close}><X size={20} /></button>
+      </header>
+      <div className="cert-viewer__pages">
+        {certificates.map((cert, i) => (
+          <figure key={cert.id} className="cert-viewer__page">
+            <img src={cert.img} alt={cert.title[lang]} loading={i < 2 ? 'eager' : 'lazy'} decoding="async"
+              style={{ aspectRatio: cert.ar, backgroundImage: `url(${thumb(cert.img)})` }} />
+            <figcaption><span>{i + 1}</span> {cert.title[lang]}<small>{[cert.issuer, cert.date].filter(Boolean).join(' · ')}</small></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>,
+    document.body,
+  );
+};
+
 const Certificates = ({ content, lang, page = false }) => {
   const { ui, certificates: t } = content;
   const [group, setGroup] = useState('all');
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [all, setAll] = useState(false);
   const touch = useRef(null);
 
   const list = useMemo(() => certificates.filter((x) => group === 'all' || x.group === group), [group]);
@@ -47,10 +77,10 @@ const Certificates = ({ content, lang, page = false }) => {
 
   // Avance automático (se pausa con el mouse encima o con el visor abierto)
   useEffect(() => {
-    if (paused || zoom || total < 2) return undefined;
+    if (paused || zoom || all || total < 2) return undefined;
     const id = setInterval(() => go(1), 4200);
     return () => clearInterval(id);
-  }, [paused, zoom, total, go]);
+  }, [paused, zoom, all, total, go]);
 
   const counts = useMemo(() => {
     const m = { all: certificates.length };
@@ -136,11 +166,12 @@ const Certificates = ({ content, lang, page = false }) => {
         </div>
 
         <div className="cert-actions">
-          <a className="btn btn--primary" href={CERT_PDF} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /> {t.open_pdf}</a>
-          <a className="btn btn--ghost" href={CERT_PDF} download><Download size={16} /> {t.download_pdf}</a>
+          <button className="btn btn--primary" onClick={() => setAll(true)}><Images size={16} /> {t.open_pdf}</button>
+          <a className="btn btn--ghost" href={CERT_PDF} download="Certificados_Luis_Zeballos.pdf"><Download size={16} /> {t.download_pdf}</a>
         </div>
       </div>
 
+      {all && <AllViewer lang={lang} t={t} ui={ui} onClose={() => setAll(false)} />}
       {zoom && current && (
         <Lightbox cert={current} lang={lang} ui={ui} onClose={() => setZoom(false)} onPrev={() => go(-1)} onNext={() => go(1)} />
       )}
