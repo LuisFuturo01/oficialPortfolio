@@ -1,0 +1,60 @@
+{
+    "scheme":  "light",
+    "slug":  "sistemas-negocios",
+    "shots":  [
+                  {
+                      "url":  "http://localhost/PersonalProjects/ventas-redes/demos/",
+                      "name":  "01-indice",
+                      "wait":  1500
+                  },
+                  {
+                      "url":  "http://localhost/PersonalProjects/ventas-redes/demos/02-restaurantes-menu-qr/?shot#vitrina",
+                      "name":  "02-restaurante-vitrina-3d",
+                      "wait":  3000
+                  },
+                  {
+                      "url":  "http://localhost/PersonalProjects/ventas-redes/demos/04-tiendas-de-ropa/?shot#tienda",
+                      "name":  "03-tienda-ropa",
+                      "wait":  2500
+                  },
+                  {
+                      "name":  "04-ferreteria-mapa",
+                      "eval":  [
+                                   "document.querySelector(\u0027[data-act=try]\u0027).click()"
+                               ],
+                      "after_wait":  1500,
+                      "wait":  1200,
+                      "scroll":  280,
+                      "url":  "http://localhost/PersonalProjects/ventas-redes/demos/08-ferreterias-repuestos/?shot#buscar"
+                  },
+                  {
+                      "url":  "http://localhost/PersonalProjects/ventas-redes/demos/09-talleres-mecanicos/?shot#vehiculos",
+                      "name":  "05-taller-escaner",
+                      "wait":  4500
+                  },
+                  {
+                      "url":  "http://localhost/PersonalProjects/ventas-redes/demos/07-farmacias/?shot#inicio",
+                      "name":  "06-farmacia",
+                      "wait":  2500
+                  },
+                  {
+                      "url":  "http://localhost/PersonalProjects/ventas-redes/demos/03-colegios-institutos/?shot#padres",
+                      "name":  "07-colegio-credencial",
+                      "wait":  2000
+                  },
+                  {
+                      "eval":  [
+                                   "document.querySelector(\u0027.rmap\u0027)?.scrollIntoView({block:\u0027center\u0027})"
+                               ],
+                      "after_wait":  2500,
+                      "url":  "http://localhost/PersonalProjects/ventas-redes/demos/12-distribuidoras/?shot#ruta",
+                      "name":  "08-distribuidora-ruta",
+                      "wait":  2500
+                  },
+                  {
+                      "url":  "http://localhost/PersonalProjects/ventas-redes/demos/13-salones-barberias/?shot#reserva",
+                      "name":  "09-salon-reservas",
+                      "wait":  2000
+                  }
+              ]
+}

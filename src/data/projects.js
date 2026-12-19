@@ -31,6 +31,40 @@ export const CATEGORIES = [
 ];
 
 export const projects = [
+  // ------------------------------------------------------------------ 0
+  {
+    slug: 'sistemas-negocios',
+    category: 'business',
+    featured: true,
+    year: 2026,
+    name: { es: 'Sistemas a medida — 13 demos', en: 'Custom business systems — 13 demos' },
+    tagline: {
+      es: 'Un sistema para cada rubro: pruébalos en vivo como si fuera tu negocio.',
+      en: 'One system per industry: try them live as if it were your own business.',
+    },
+    description: {
+      es: '13 demos interactivas de sistemas para negocios de Bolivia: minimarkets, restaurantes con menú QR, colegios, tiendas de ropa, atención con IA, bordados, farmacias, ferreterías, talleres, gimnasios, dentistas, distribuidoras y salones. Cada una tiene su propio diseño y un efecto que la distingue, como una vitrina 3D de platos, un mapa 3D del almacén, el escáner del vehículo o la ruta del vendedor en vivo. Todo funciona en el navegador sin instalar nada.',
+      en: '13 interactive demos of business systems for Bolivian businesses: minimarkets, restaurants with QR menus, schools, clothing stores, AI customer service, embroidery, pharmacies, hardware stores, garages, gyms, dentists, distributors and salons. Each one has its own design and a signature effect, such as a 3D dish showcase, a 3D warehouse map, a vehicle scanner or the salesperson’s live route. Everything runs in the browser with nothing to install.',
+    },
+    features: {
+      es: ['Vitrina 3D giratoria de platos con menú QR y pedidos en vivo a cocina', 'Mapa 3D del almacén, escáner del vehículo y ruta del vendedor en vivo', 'Credencial holográfica con QR, reservas online y control de acceso', 'Diseño, paleta y tipografía propios en cada sistema, con tema claro/oscuro', 'Datos de prueba que se guardan en el navegador y se reinician con un clic'],
+      en: ['Rotating 3D dish showcase with QR menu and live kitchen orders', '3D warehouse map, vehicle scanner and live salesperson route', 'Holographic ID card with QR, online bookings and access control', 'Unique design, palette and typography per system, with light/dark theme', 'Sample data kept in the browser and reset with one click'],
+    },
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    links: { github: null, demo: 'https://demos-sistemas-negocios.vercel.app/' },
+    private: true,
+    shots: shots('sistemas-negocios', [
+      ['01-indice', 'Índice: elige el sistema de tu rubro', 'Index: pick the system for your industry'],
+      ['02-restaurante-vitrina-3d', 'Restaurante: vitrina 3D de platos', 'Restaurant: 3D dish showcase'],
+      ['03-tienda-ropa', 'Tienda de ropa online con carrusel 3D', 'Online clothing store with 3D carousel'],
+      ['04-ferreteria-mapa', 'Ferretería: búsqueda y mapa 3D del almacén', 'Hardware store: search and 3D warehouse map'],
+      ['05-taller-escaner', 'Taller: historial por placa con escáner del vehículo', 'Garage: history by plate with vehicle scanner'],
+      ['06-farmacia', 'Farmacia: salud del inventario y vencimientos', 'Pharmacy: inventory health and expirations'],
+      ['07-colegio-credencial', 'Colegio: app de padres y credencial con QR', 'School: parents app and QR ID card'],
+      ['08-distribuidora-ruta', 'Distribuidora: pedidos y ruta en vivo', 'Distributor: orders and live route'],
+      ['09-salon-reservas', 'Salón: reservas online que llegan a la agenda', 'Salon: online bookings that land in the schedule'],
+    ]),
+  },
   // ------------------------------------------------------------------ 1
   {
     slug: 'snowy-ventas',
@@ -930,7 +964,7 @@ export const projects = [
 
 // Mini-demos en video (WebM VP9): web con scripts/record_demo.py, apps Android con scripts/adb_record.py
 const VIDEOS = new Set([
-  'snowy-ventas', 'zequitex-ecommerce', 'cotizador-zequitex', 'gestion-universitaria', 'dental-crm', 'radioguard',
+  'sistemas-negocios', 'snowy-ventas', 'zequitex-ecommerce', 'cotizador-zequitex', 'gestion-universitaria', 'dental-crm', 'radioguard',
   'ajedrez-3d', 'campus-3d', 'catalogo-interactivo', 'shaffer-laws', 'pizarra-tactica', 'poisson', 'integrales',
   'hybrid-quant', 'agua-segura-edo', 'kero-tiwanaku', 'stochastigrid', 'cohete-rk4', 'desafio-financiero',
   'ares-twin', 'abogados-jr', 'umsenos-nuclear', 'sportadmin', 'locky', 'kivva', 'luchopolis',
