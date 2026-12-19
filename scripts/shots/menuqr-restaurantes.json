@@ -1,0 +1,31 @@
+{
+ "slug": "menuqr-restaurantes",
+ "scheme": "light",
+ "shots": [
+  {
+   "name": "01-vitrina-3d",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/02-restaurantes-menu-qr/?shot#vitrina",
+   "wait": 1800,
+   "after_wait": 1800
+  },
+  {
+   "name": "02-menu-cliente",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/02-restaurantes-menu-qr/?shot#cliente",
+   "wait": 1800,
+   "eval": [
+    "document.querySelector(\"[data-act=dish]\")?.click()"
+   ],
+   "after_wait": 2600
+  },
+  {
+   "name": "03-pedidos-cocina",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/02-restaurantes-menu-qr/?shot#pedidos",
+   "wait": 1800
+  },
+  {
+   "name": "04-qr-estadisticas",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/02-restaurantes-menu-qr/?shot#qr",
+   "wait": 1800
+  }
+ ]
+}

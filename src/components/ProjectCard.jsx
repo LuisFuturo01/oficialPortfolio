@@ -18,6 +18,8 @@ const ProjectCard = ({ project, lang, ui, onOpen, large = false, eager = false }
   const mobileCover = project.shots.mobile[0];
   const count = project.shots.desktop.length + project.shots.mobile.length + android.length;
   const portrait = project.primary === 'mobile' || (!project.shots.desktop.length && !android.length);
+  // Demos de producto: muestran lo destacado en lugar de las tecnologías
+  const chips = project.tags?.[lang] || project.stack;
 
   return (
     <Tilt className="project-tilt" max={6}>
@@ -55,13 +57,13 @@ const ProjectCard = ({ project, lang, ui, onOpen, large = false, eager = false }
         </h3>
         <p className="project-card__tagline">{project.tagline[lang]}</p>
         <div className="chips chips--sm">
-          {project.stack.slice(0, large ? 6 : 4).map((t) => <span key={t} className="chip">{t}</span>)}
-          {project.stack.length > (large ? 6 : 4) && <span className="chip chip--muted">+{project.stack.length - (large ? 6 : 4)}</span>}
+          {chips.slice(0, large ? 6 : 4).map((t) => <span key={t} className="chip">{t}</span>)}
+          {chips.length > (large ? 6 : 4) && <span className="chip chip--muted">+{chips.length - (large ? 6 : 4)}</span>}
         </div>
         <div className="project-card__links">
           {project.links.github ? (
             <a href={project.links.github} target="_blank" rel="noopener noreferrer"><Github size={15} /> {ui.code}</a>
-          ) : (
+          ) : !project.hideCode && (
             <span className="muted"><Lock size={14} /> {ui.private}</span>
           )}
           {project.links.demo && (

@@ -1,0 +1,76 @@
+/* DentAgenda · clínica serena: degradado pastel, isla de navegación flotante, todo muy redondeado */
+:root {
+  --font: "Nunito", system-ui, sans-serif;
+  --bg: #eef7fb; --card: #ffffff; --card2: #f5fafd; --hover: #eef6fb; --track: #e2eef6; --in-bg: #f7fbfd;
+  --line: #e0edf4; --line2: #edf5f9; --line3: #c6dbe7; --ink: #0f2a3a; --ink2: #34505f; --muted: #6a8594; --muted2: #9bb2bf;
+  --r: 26px; --r2: 16px; --r3: 12px; --sh: 0 14px 40px -18px rgba(14,116,144,.28);
+}
+[data-theme="dark"] {
+  --bg: #08161e; --card: #0e2029; --card2: #112631; --hover: #142c38; --track: #17303d; --in-bg: #0c1c24;
+  --line: #19323f; --line2: #142a35; --line3: #24475a; --ink: #e4f3f9; --ink2: #b8d4e0; --muted: #7c9cab; --muted2: #557584;
+  --sh: 0 14px 40px -18px rgba(0,0,0,.6);
+}
+body { background: radial-gradient(1200px 500px at 10% -10%, color-mix(in srgb, var(--a) 18%, transparent), transparent), radial-gradient(900px 500px at 100% 0%, color-mix(in srgb, var(--a2) 16%, transparent), transparent), var(--bg); background-attachment: fixed; }
+h1, h2, h3, .kpi b { font-weight: 800; }
+
+.dn-island { position: sticky; top: 14px; z-index: 40; max-width: 1100px; margin: 14px auto 0; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 999px; background: color-mix(in srgb, var(--card) 82%, transparent); backdrop-filter: blur(16px); border: 1px solid var(--line); box-shadow: var(--sh); }
+.dn-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; white-space: nowrap; }
+.dn-brand .mark { width: 36px; height: 36px; border-radius: 50%; box-shadow: none; }
+.dn-brand .mark::after { display: none; }
+.dn-nav { flex-direction: row; gap: 4px; margin: 0 auto; }
+.dn-nav a { border-radius: 999px; padding: 9px 16px; font-weight: 700; color: var(--muted); gap: 8px; }
+.dn-nav a:hover { background: var(--hover); color: var(--ink); }
+.dn-nav a.on { background: var(--grad); color: #fff; box-shadow: 0 8px 18px -8px var(--glow); }
+.dn-nav a.on::before { display: none; }
+.dn-nav a .cnt { background: #fff; color: var(--a); }
+.dn-island .ibtn { border-radius: 50%; border: 0; background: var(--hover); width: 40px; height: 40px; }
+.dn-island .me { border: 0; background: var(--hover); }
+.dn-hello { max-width: 1100px; margin: 0 auto; padding: 34px 10px 6px; display: flex; align-items: center; gap: 22px; }
+.dn-hello .ph { width: 96px; height: 96px; border-radius: 30px; background: url(../assets/img/cover/11.jpg) center/cover; flex: none; box-shadow: var(--sh); border: 4px solid var(--card); transform: rotate(-4deg); }
+.dn-hello small { font-weight: 700; color: var(--a); font-size: 13.5px; }
+.dn-hello h1 { font-size: 34px; letter-spacing: -.8px; line-height: 1.1; }
+.dn-hello p { color: var(--muted); font-size: 14px; }
+.content { max-width: 1100px; margin: 0 auto; width: 100%; padding: 20px 10px 90px; gap: 22px; }
+
+/* Componentes suaves */
+.card { border: 0; padding: 24px; }
+.card-h h3 { font-weight: 800; font-size: 17px; }
+.btn { border-radius: 999px; }
+.btn.ghost { border: 0; background: var(--hover); }
+.kpi { flex-direction: column; gap: 12px; }
+.kpi::after { width: 160px; height: 160px; }
+.kpi .ic { border-radius: 16px; }
+.kpi b { font-size: 30px; }
+.tip { border-radius: 18px; border: 0; background: color-mix(in srgb, var(--a) 10%, var(--card)); }
+.chip, .tabs, .tabs button { border-radius: 999px; }
+.in { border-radius: 14px; }
+.tbl th { background: transparent; }
+.badge { padding: 4px 10px; }
+.modal { border-radius: 30px; }
+.thumb { border-radius: 14px; }
+
+@media (max-width: 1140px) { .dn-island { margin: 14px 14px 0; } .dn-hello, .content { padding-left: 16px; padding-right: 16px; } }
+@media (max-width: 920px) {
+  .dn-island { top: 10px; margin: 10px 10px 0; } .dn-nav, .dn-island .me { display: none; } .dn-brand { margin-right: auto; }
+  .dn-hello { padding-top: 20px; gap: 14px; } .dn-hello .ph { width: 64px; height: 64px; border-radius: 20px; } .dn-hello h1 { font-size: 24px; }
+  .content { padding-bottom: 100px; }
+  .tabbar { margin: 0 10px 10px; border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--sh); }
+  .tabbar a.on { color: var(--a); }
+}
+
+/* ---------- Diente 3D ---------- */
+.t3d { position: relative; width: 150px; height: 130px; margin-left: auto; flex: none; perspective: 600px; display: grid; place-items: center; }
+.t3d-f { animation: tfloat 4s ease-in-out infinite; transform-style: preserve-3d; }
+.t3d-r { position: relative; width: 96px; height: 96px; transform-style: preserve-3d; animation: tspin 9s linear infinite; }
+.t3d-r svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(calc(var(--z) * 1.15px - 10px)); overflow: visible; }
+.t3d-r path { fill: #d5e3ec; stroke: #b9cddb; stroke-width: .15; }
+.t3d-r svg:first-child path, .t3d-r svg:last-child path { fill: url(#tg); stroke: #c3d6e2; stroke-width: .3; }
+@keyframes tspin { from { transform: rotateY(0) rotateX(8deg); } to { transform: rotateY(360deg) rotateX(8deg); } }
+@keyframes tfloat { 50% { transform: translateY(-8px); } }
+.t3d-sh { position: absolute; bottom: 4px; left: 50%; width: 90px; height: 14px; margin-left: -45px; border-radius: 50%; background: radial-gradient(closest-side, rgba(14,116,144,.25), transparent); animation: capsh 4s ease-in-out infinite; }
+@keyframes capsh { 50% { transform: scale(.8); opacity: .6; } }
+.spk { position: absolute; width: 16px; height: 16px; background: var(--a); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twk 2.4s ease-in-out infinite; }
+.spk.s1 { left: 10px; top: 14px; } .spk.s2 { right: 12px; top: 30px; width: 11px; height: 11px; animation-delay: -.8s; background: var(--a2); } .spk.s3 { right: 30px; bottom: 18px; width: 9px; height: 9px; animation-delay: -1.5s; } .spk.s4 { left: 26px; bottom: 26px; width: 12px; height: 12px; animation-delay: -2s; background: #fbbf24; }
+@keyframes twk { 0%, 100% { transform: scale(0) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(90deg); opacity: 1; } }
+@media (max-width: 920px) { .t3d { width: 90px; height: 90px; transform: scale(.75); margin-right: -14px; } }
+@media (max-width: 420px) { .t3d { display: none; } }

@@ -57,7 +57,7 @@ const ProjectsPage = ({ content, lang }) => {
     return projects.filter((p) => (cat === 'all' || p.category === cat) && (!term
       || p.name[lang].toLowerCase().includes(term)
       || p.tagline[lang].toLowerCase().includes(term)
-      || p.stack.some((s) => s.toLowerCase().includes(term))));
+      || [...p.stack, ...(p.tags?.[lang] || [])].some((s) => s.toLowerCase().includes(term))));
   }, [cat, q, lang]);
 
   return (

@@ -1,0 +1,31 @@
+{
+ "slug": "ferrestock",
+ "scheme": "light",
+ "shots": [
+  {
+   "name": "01-busqueda-mapa",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/08-ferreterias-repuestos/?shot#buscar",
+   "wait": 1800,
+   "eval": [
+    "document.querySelector(\"[data-act=try]\")?.click()"
+   ],
+   "after_wait": 1500,
+   "scroll": 280
+  },
+  {
+   "name": "02-venta",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/08-ferreterias-repuestos/?shot#venta",
+   "wait": 1800
+  },
+  {
+   "name": "03-por-reponer",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/08-ferreterias-repuestos/?shot#reponer",
+   "wait": 1800
+  },
+  {
+   "name": "04-caja",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/08-ferreterias-repuestos/?shot#caja",
+   "wait": 1800
+  }
+ ]
+}

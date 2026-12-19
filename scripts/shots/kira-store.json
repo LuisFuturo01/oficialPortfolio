@@ -1,0 +1,27 @@
+{
+ "slug": "kira-store",
+ "scheme": "light",
+ "shots": [
+  {
+   "name": "01-tienda-online",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/04-tiendas-de-ropa/?shot#tienda",
+   "wait": 1800,
+   "after_wait": 1500
+  },
+  {
+   "name": "02-resumen",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/04-tiendas-de-ropa/?shot#inicio",
+   "wait": 1800
+  },
+  {
+   "name": "03-stock",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/04-tiendas-de-ropa/?shot#productos",
+   "wait": 1800
+  },
+  {
+   "name": "04-pedidos",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/04-tiendas-de-ropa/?shot#pedidos",
+   "wait": 1800
+  }
+ ]
+}

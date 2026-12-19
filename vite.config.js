@@ -12,6 +12,9 @@ export default defineConfig({
     skipWaiting: true,
     clientsClaim: true,
     cleanupOutdatedCaches: true,
+    // Las demos de /demos son páginas aparte: ni se precargan ni se reemplazan por la app
+    globIgnores: ['demos/**'],
+    navigateFallbackDenylist: [/^\/demos(\/|$)/],
     // Capturas, miniaturas y certificados: se guardan al verlos y la próxima visita carga al instante
     runtimeCaching: [
       {

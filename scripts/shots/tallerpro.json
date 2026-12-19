@@ -1,0 +1,27 @@
+{
+ "slug": "tallerpro",
+ "scheme": "light",
+ "shots": [
+  {
+   "name": "01-tablero",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/09-talleres-mecanicos/?shot#tablero",
+   "wait": 1800
+  },
+  {
+   "name": "02-escaner-vehiculo",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/09-talleres-mecanicos/?shot#vehiculos",
+   "wait": 1800,
+   "after_wait": 3500
+  },
+  {
+   "name": "03-ordenes-cobros",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/09-talleres-mecanicos/?shot#cobros",
+   "wait": 1800
+  },
+  {
+   "name": "04-resumen",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/09-talleres-mecanicos/?shot#inicio",
+   "wait": 1800
+  }
+ ]
+}

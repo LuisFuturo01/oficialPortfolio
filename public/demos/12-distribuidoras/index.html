@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreventaGo · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_core/app.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+  .split { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .app-h { background: var(--grad); color: #fff; padding: 16px 16px 14px; }
+  .app-h small { opacity: .85; }
+  .net { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; background: rgba(255,255,255,.2); border-radius: 999px; padding: 4px 10px; border: 0; color: #fff; }
+  .net.off { background: var(--t-warn2); color:var(--c-warn); }
+  .net .i { width: 14px; height: 14px; }
+  .app-b { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .cl { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; border: 1px solid var(--line); background:var(--card); text-align: left; width: 100%; }
+  .cl:hover { border-color: var(--a); }
+  .pr { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid var(--line2); }
+  .pr .em { width: 40px; height: 40px; border-radius: 11px; }
+  .pbar { position: sticky; bottom: 0; background:var(--card); border-top: 1px solid var(--line); padding: 12px; display: flex; align-items: center; gap: 10px; }
+  .queue { background: var(--t-warn); border: 1px solid var(--t-warn-b); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color:var(--c-warn); display: flex; align-items: center; gap: 8px; }
+  .feed .li { animation: slidein .4s; }
+  @keyframes slidein { from { background: color-mix(in srgb, var(--a) 18%, var(--card)); } to { background: transparent; } }
+  .zone { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .zone div { border-radius: 14px; padding: 14px; background: var(--card2); }
+  .zone b { font-size: 20px; display: block; }
+  @media (max-width: 1100px) { .split { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<script src="../_core/app.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

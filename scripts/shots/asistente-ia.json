@@ -1,0 +1,30 @@
+{
+ "slug": "asistente-ia",
+ "scheme": "light",
+ "shots": [
+  {
+   "name": "01-chat",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/05-atencion-con-ia/?shot#chat",
+   "wait": 1800,
+   "eval": [
+    "document.querySelector(\"[data-act=sug]\")?.click()"
+   ],
+   "after_wait": 4500
+  },
+  {
+   "name": "02-conocimiento",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/05-atencion-con-ia/?shot#conocimiento",
+   "wait": 1800
+  },
+  {
+   "name": "03-clientes",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/05-atencion-con-ia/?shot#clientes",
+   "wait": 1800
+  },
+  {
+   "name": "04-metricas",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/05-atencion-con-ia/?shot#metricas",
+   "wait": 1800
+  }
+ ]
+}

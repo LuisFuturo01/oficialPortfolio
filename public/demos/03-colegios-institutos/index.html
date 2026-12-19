@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduControl · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_core/app.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+  .pgrid td.m { text-align: center; padding: 8px 4px; }
+  .mo { width: 34px; height: 30px; border-radius: 9px; border: 0; display: inline-grid; place-items: center; font-weight: 800; font-size: 12px; }
+  .mo.p { background: var(--t-ok2); color:var(--c-ok); }
+  .mo.d { background: var(--t-bad2); color:var(--c-bad); cursor: pointer; }
+  .mo.d:hover { outline: 2px solid #fca5a5; }
+  .mo.f { background: var(--hover); color: var(--line3); }
+  .nin { width: 64px; text-align: center; font-weight: 700; padding: 7px 6px; }
+  .nin.low { color:var(--c-bad); background: var(--t-bad); }
+  .rec { border: 1px dashed var(--line); border-radius: 14px; padding: 18px; background: var(--card2); }
+  .rec .r { display: flex; justify-content: space-between; padding: 4px 0; }
+  .pp-h { background: var(--grad); color: #fff; padding: 58px 18px 22px; border-radius: 0 0 26px 26px; }
+  .pp-h small { opacity: .85; }
+  .pp-c { margin: 14px; background:var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+  .pp-c h5 { font-size: 13px; margin-bottom: 8px; }
+  .mini-m { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .mini-m span { border-radius: 9px; padding: 6px 0; text-align: center; font-size: 11px; font-weight: 700; }
+</style>
+</head>
+<body>
+<script src="../_core/app.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

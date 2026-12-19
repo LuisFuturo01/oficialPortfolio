@@ -107,7 +107,7 @@ const ProjectModal = ({ project, lang, ui, onClose }) => {
         <div className="modal__info">
           <div className="badges">
             {project.team && <span className="badge"><Users size={13} /> {ui.team}</span>}
-            {project.private && <span className="badge"><Lock size={13} /> {ui.private}</span>}
+            {project.private && !project.hideCode && <span className="badge"><Lock size={13} /> {ui.private}</span>}
             <span className="badge badge--soft">{project.year}</span>
           </div>
           <h2>{project.name[lang]}</h2>
@@ -119,9 +119,9 @@ const ProjectModal = ({ project, lang, ui, onClose }) => {
             {project.features[lang].map((f) => <li key={f}><Check size={16} /> {f}</li>)}
           </ul>
 
-          <h3>{ui.stack}</h3>
+          <h3>{project.tags ? ui.highlights : ui.stack}</h3>
           <div className="chips">
-            {project.stack.map((t) => <span key={t} className="chip">{t}</span>)}
+            {(project.tags?.[lang] || project.stack).map((t) => <span key={t} className="chip">{t}</span>)}
           </div>
 
           <div className="modal__links">

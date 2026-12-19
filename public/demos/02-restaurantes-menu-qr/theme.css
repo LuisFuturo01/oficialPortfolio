@@ -1,0 +1,76 @@
+/* MenúQR · estética editorial de restaurante: crema, serif, líneas finas, sin sombras */
+:root {
+  --font: "DM Sans", system-ui, sans-serif; --serif: "Fraunces", Georgia, serif;
+  --bg: #f5efe4; --card: #fffcf6; --card2: #f8f2e7; --hover: #f1e9db; --track: #ece2d1; --in-bg: #fffcf6;
+  --line: #e3d7c3; --line2: #efe6d6; --line3: #cdbda3; --ink: #2a1c13; --ink2: #4a372a; --muted: #8b7563; --muted2: #b29d89;
+  --r: 6px; --r2: 999px; --r3: 6px; --sh: none;
+  --soft: color-mix(in srgb, var(--a) 10%, var(--card));
+}
+[data-theme="dark"] {
+  --bg: #15100c; --card: #1d1611; --card2: #241b15; --hover: #2a2019; --track: #2e241c; --in-bg: #1a140f;
+  --line: #352920; --line2: #2a2019; --line3: #4a3a2d; --ink: #f4eadb; --ink2: #dccbb5; --muted: #a8917b; --muted2: #7d6857;
+}
+h1, h2, h3, h4, .card-h h3, .modal-h h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.3px; }
+
+/* Estructura: portada con foto, título grande en serif y navegación de texto */
+.rq-hero { position: relative; color: #fff; background: #1b120c url(../assets/img/cover/02.jpg) center 40%/cover; isolation: isolate; }
+.rq-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20,12,7,.55), rgba(20,12,7,.82)); }
+.rq-bar { display: flex; align-items: center; gap: 12px; max-width: 1240px; margin: 0 auto; padding: 18px 28px; }
+.rq-logo { display: flex; align-items: center; gap: 12px; }
+.rq-logo b { font-family: var(--serif); font-size: 22px; font-weight: 600; display: block; line-height: 1; }
+.rq-logo small { font-size: 11px; letter-spacing: 2.4px; text-transform: uppercase; opacity: .75; }
+.rq-logo .mark { width: 46px; height: 46px; border-radius: 50%; background: transparent; border: 1.5px solid rgba(255,255,255,.6); box-shadow: none; }
+.rq-logo .mark::before, .rq-logo .mark::after { display: none; }
+.rq-bar .sp { flex: 1; }
+.rq-bar .ibtn { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); color: #fff; border-radius: 50%; }
+.rq-bar .ibtn .dot { border-color: transparent; }
+.rq-bar .me { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); color: #fff; }
+.rq-bar .me small { color: rgba(255,255,255,.7); }
+.rq-head { max-width: 1240px; margin: 0 auto; padding: 30px 28px 44px; }
+.rq-kick { font-size: 11.5px; letter-spacing: 3px; text-transform: uppercase; color: #f3c9a4; font-weight: 600; }
+.rq-head h1 { font-size: clamp(32px, 5vw, 54px); font-weight: 500; font-style: italic; letter-spacing: -1.2px; margin: 8px 0 6px; line-height: 1.05; }
+.rq-head p { opacity: .8; font-size: 14px; }
+.rq-navw { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+.rq-nav { flex-direction: row; justify-content: center; gap: 34px; max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+.rq-nav a { padding: 16px 0; border-radius: 0; color: var(--muted); font-weight: 500; font-size: 14.5px; gap: 8px; border-bottom: 2px solid transparent; }
+.rq-nav a svg { width: 17px; height: 17px; }
+.rq-nav a:hover { background: none; color: var(--ink); }
+.rq-nav a.on { background: none; color: var(--ink); border-bottom-color: var(--a); font-weight: 600; }
+.rq-nav a.on::before { display: none; }
+.content { max-width: 1240px; margin: 0 auto; width: 100%; padding: 30px 28px 90px; gap: 24px; }
+
+/* Componentes */
+.card { box-shadow: none; padding: 24px; }
+.card-h h3 { font-size: 21px; }
+.btn { border-radius: 999px; background: var(--a); box-shadow: none; letter-spacing: .2px; }
+.btn:hover { box-shadow: none; filter: brightness(1.08); }
+.btn.ghost { background: transparent; border-color: var(--line3); }
+.kpi { flex-direction: column; gap: 8px; }
+.kpi::after { display: none; }
+.kpi .ic { background: transparent; border: 1px solid var(--line); border-radius: 50%; width: 42px; height: 42px; }
+.kpi b { font-family: var(--serif); font-size: 32px; font-weight: 500; }
+.tip { border-radius: 6px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--a); }
+.badge { border-radius: 4px; text-transform: uppercase; letter-spacing: .6px; font-size: 10.5px; }
+.chip, .tabs, .tabs button { border-radius: 999px; }
+.tbl th { background: transparent; font-family: var(--font); }
+.thumb { border-radius: 6px; }
+.modal { border-radius: 8px; }
+.empty .ill::before, .empty .ill::after { background: var(--card2); }
+
+/* Pedidos como comandas de cocina */
+.kcol { background: transparent !important; border: 1px dashed var(--line3); border-radius: 8px !important; }
+.kcol h4 { font-family: var(--serif); font-size: 18px !important; }
+.order { border-radius: 2px !important; box-shadow: 0 1px 0 var(--line), 0 8px 18px -12px rgba(60,30,10,.35) !important; position: relative; padding-top: 18px !important; }
+.order::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 8px; background: radial-gradient(circle at 5px 0, transparent 5px, var(--card) 5.5px) 0 0/10px 8px repeat-x; }
+.order ul { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px !important; }
+.mrow b { font-family: var(--serif); font-size: 15.5px; font-weight: 500 !important; }
+.qrc b { font-family: var(--serif); font-size: 18px; }
+
+@media (max-width: 920px) {
+  .rq-bar { padding: 14px 16px; }
+  .rq-bar .me, .rq-navw { display: none; }
+  .rq-head { padding: 14px 16px 26px; }
+  .content { padding: 18px 16px 100px; }
+  .tabbar { background: var(--card); }
+  .tabbar a.on { color: var(--a); }
+}

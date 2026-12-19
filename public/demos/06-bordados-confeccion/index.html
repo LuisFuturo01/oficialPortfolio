@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BordaCotiza · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_core/app.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+  .drop { border: 2px dashed color-mix(in srgb, var(--a) 40%, var(--card)); border-radius: 20px; background: var(--soft); padding: 26px; text-align: center; cursor: pointer; transition: background .15s; display: block; }
+  .drop:hover, .drop.over { background: color-mix(in srgb, var(--a) 16%, var(--card)); }
+  .drop .ic { width: 56px; height: 56px; border-radius: 16px; background: var(--grad); color: #fff; display: grid; place-items: center; margin: 0 auto 12px; }
+  .samples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .samples button { border: 1.5px solid var(--line); border-radius: 14px; background:var(--card); padding: 8px; }
+  .samples button:hover { border-color: var(--a); }
+  .samples img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; }
+  .prev { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start; }
+  .canvasbox { border-radius: 18px; background: repeating-conic-gradient(var(--hover) 0 25%, #fff 0 50%) 0 0/18px 18px; border: 1px solid var(--line); padding: 14px; position: relative; overflow: hidden; }
+  .canvasbox img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; }
+  .scanline { position: absolute; left: 0; right: 0; height: 3px; background: var(--grad); box-shadow: 0 0 20px var(--a); animation: scan 1.1s ease-in-out infinite alternate; }
+  @keyframes scan { from { top: 6%; } to { top: 92%; } }
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .steps div { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
+  .steps div.done { color: var(--ink); }
+  .steps i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--track); font-style: normal; font-size: 12px; }
+  .steps .done i { background: var(--t-ok2); color:var(--c-ok); }
+  .sw { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sw div { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px 6px 6px; font-size: 12.5px; background:var(--card); }
+  .sw i { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,.1); }
+  .big { font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+  .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tiers div { border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; font-size: 12px; }
+  .tiers div.on { border-color: var(--a); background: var(--soft); }
+  .tiers b { display: block; font-size: 15px; }
+  input[type=range] { width: 100%; accent-color: var(--a); }
+  .quote { border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .quote .r { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  @media (max-width: 1400px) { .prev { grid-template-columns: 1fr; } .canvasbox { max-width: 240px; margin: 0 auto; } }
+  @media (max-width: 700px) { .tiers { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<script src="../_core/app.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

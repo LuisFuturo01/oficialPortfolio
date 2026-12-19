@@ -7,6 +7,7 @@
 | `optimize-images.py` | Convierte las capturas JPG a WebP (escritorio 1440 px, móvil 600 px) y borra los JPG. |
 | `check-images.mjs [--list] [--prune]` | Verifica que cada captura usada en `src/data/projects.js` exista; `--prune` borra las que no se usan. |
 | `sheet.py <slug> <salida.jpg>` | Hoja de contacto para revisar las capturas de un proyecto. |
+| `sync-demos.py` | Copia las demos de sistemas por rubro desde `../ventas-redes/demos` a `public/demos` (se sirven en `/demos/...`). Correrlo después de cambiar una demo. |
 
 Los servidores de cada proyecto se levantan con `.claude/launch.json` (carpeta `PersonalProjects`).
 Requisitos: `pip install playwright pillow` y Microsoft Edge instalado.

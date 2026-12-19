@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TallerPro · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_core/app.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+  .kb { display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: 16px; overflow-x: auto; padding-bottom: 6px; }
+  .kcol { background: var(--hover); border-radius: 18px; padding: 12px; min-height: 300px; }
+  .kcol h4 { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 4px 6px 12px; text-transform: uppercase; letter-spacing: .4px; color:var(--ink2); }
+  .kcol h4 i { width: 9px; height: 9px; border-radius: 50%; }
+  .kcol h4 span { margin-left: auto; background:var(--card); border-radius: 999px; padding: 1px 8px; font-size: 12px; }
+  .ot { background:var(--card); border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(15,23,42,.06); cursor: pointer; border: 1px solid transparent; transition: .15s; animation: pop .2s; }
+  .ot:hover { border-color: var(--a); transform: translateY(-1px); }
+  .plate { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-weight: 800; letter-spacing: 1px; background:var(--card); border: 2px solid var(--ink); border-radius: 6px; padding: 1px 7px; font-size: 12.5px; }
+  .ot .car { font-weight: 600; margin: 8px 0 2px; }
+  .ot .row { margin-top: 10px; }
+  .tl { position: relative; padding-left: 26px; }
+  .tl::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .tl > div { position: relative; padding-bottom: 18px; }
+  .tl > div::before { content: ""; position: absolute; left: -23px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--a); box-shadow: 0 0 0 4px var(--soft); }
+  .stepper { display: flex; gap: 6px; margin: 6px 0 18px; }
+  .stepper button { flex: 1; border: 0; border-radius: 10px; padding: 9px 6px; font-size: 12px; font-weight: 700; background: var(--hover); color:var(--muted); }
+  .stepper button.on { background: var(--grad); color: #fff; }
+  .stepper button.done { background: var(--soft); color: var(--a); }
+  .vehicle { display: flex; gap: 16px; align-items: center; }
+  .vehicle .big { width: 64px; height: 64px; border-radius: 18px; background: var(--soft); display: grid; place-items: center; font-size: 32px; }
+</style>
+</head>
+<body>
+<script src="../_core/app.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

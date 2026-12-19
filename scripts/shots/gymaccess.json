@@ -1,0 +1,30 @@
+{
+ "slug": "gymaccess",
+ "scheme": "light",
+ "shots": [
+  {
+   "name": "01-acceso",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/10-gimnasios/?shot#acceso",
+   "wait": 1800,
+   "eval": [
+    "document.querySelector(\"[data-act=scan][data-v=ok]\")?.click()"
+   ],
+   "after_wait": 2000
+  },
+  {
+   "name": "02-socios",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/10-gimnasios/?shot#socios",
+   "wait": 1800
+  },
+  {
+   "name": "03-planes-pagos",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/10-gimnasios/?shot#planes",
+   "wait": 1800
+  },
+  {
+   "name": "04-resumen",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/10-gimnasios/?shot#inicio",
+   "wait": 1800
+  }
+ ]
+}

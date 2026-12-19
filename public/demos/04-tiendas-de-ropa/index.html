@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kira Store · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_core/app.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+  .shop { background:var(--card); border-radius: 24px; border: 1px solid var(--line); overflow: hidden; box-shadow: var(--sh); }
+  .s-nav { display: flex; align-items: center; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--hover); }
+  .s-nav .lgo { font-weight: 900; font-size: 22px; letter-spacing: -1px; }
+  .s-nav .lgo span { color: var(--a); }
+  .s-nav nav { display: flex; gap: 18px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .bag { position: relative; }
+  .bag .dot { position: absolute; top: -4px; right: -4px; min-width: 19px; height: 19px; border-radius: 999px; background: var(--a); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; border:2px solid var(--card); }
+  .hero { margin: 20px 24px; border-radius: 22px; padding: 38px 36px; background: linear-gradient(90deg, #fff1f2 0%, rgba(255,241,242,.92) 38%, rgba(255,241,242,0) 70%), url(../assets/img/cover/04.jpg) center/cover; color: #1f1f2e; min-height: 300px; display: flex; align-items: center; gap: 20px; overflow: hidden; position: relative; }
+  .hero h2 { font-size: 38px; line-height: 1.05; letter-spacing: -1.5px; }
+  .hero h2 em { font-style: normal; color: var(--a); }
+  .hero p { color: #4b5563; margin: 10px 0 18px; max-width: 360px; }
+  .hero .big { font-size: 150px; position: absolute; right: 30px; bottom: -30px; transform: rotate(-8deg); filter: drop-shadow(0 20px 30px rgba(236,72,153,.25)); }
+  .s-body { padding: 4px 24px 26px; }
+  .prods { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; margin-top: 16px; }
+  .prod { text-align: left; border: 0; background: none; padding: 0; }
+  .prod .img { aspect-ratio: 4/5; border-radius: 18px; display: grid; place-items: center; position: relative; color: var(--muted2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); transition: transform .2s; }
+  .prod:hover .img { transform: translateY(-3px); }
+  .prod .img .tg { position: absolute; top: 12px; left: 12px; }
+  .prod b { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; }
+  .prod .pr { font-weight: 800; }
+  .prod .pr s { color: #9ca3af; font-weight: 500; font-size: 12.5px; margin-left: 6px; }
+  .dots { display: flex; gap: 5px; margin-top: 6px; }
+  .dots i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
+  .pm { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pm .img { aspect-ratio: 4/5; border-radius: 18px; display: grid; place-items: center; }
+  .opt { display: flex; gap: 8px; flex-wrap: wrap; }
+  .opt button { min-width: 46px; height: 42px; border-radius: 11px; border: 1.5px solid var(--line); background:var(--card); font-weight: 700; padding: 0 12px; }
+  .opt button.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .opt button:disabled { opacity: .35; text-decoration: line-through; }
+  .opt .sw { width: 36px; min-width: 36px; height: 36px; border-radius: 50%; padding: 0; }
+  .opt .sw.on { outline: 2px solid var(--ink); outline-offset: 3px; background-clip: padding-box; }
+  .wa { background: #e5ddd5; border-radius: 16px; padding: 16px; }
+  .wa .bub { background: #dcf8c6; border-radius: 12px 12px 2px 12px; padding: 10px 12px; font-size: 13px; white-space: pre-wrap; margin-left: auto; max-width: 92%; box-shadow: 0 1px 1px rgba(0,0,0,.1); }
+  .wa .h { display: flex; align-items: center; gap: 10px; margin: -16px -16px 14px; padding: 12px 16px; background: #075e54; color: #fff; border-radius: 16px 16px 0 0; font-weight: 700; }
+  .szt td.sz { text-align: center; }
+  @media (max-width: 700px) { .hero { padding: 26px 20px; min-height: 240px; background: linear-gradient(90deg, rgba(255,241,242,.95), rgba(255,241,242,.6) 70%, rgba(255,241,242,.2)), url(../assets/img/cover/04.jpg) center/cover; } .hero h2 { font-size: 28px; } .hero .big { font-size: 90px; right: -10px; opacity: .5; } .s-nav nav { display: none; } .pm { grid-template-columns: 1fr; } .pm .img { aspect-ratio: 16/10; font-size: 90px; } .prods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .s-body, .s-nav { padding-left: 14px; padding-right: 14px; } .hero { margin: 14px; } }
+</style>
+</head>
+<body>
+<script src="../_core/app.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

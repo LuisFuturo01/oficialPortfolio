@@ -1,0 +1,30 @@
+{
+ "slug": "ventafacil-pos",
+ "scheme": "light",
+ "shots": [
+  {
+   "name": "01-caja",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/01-tiendas-minimarkets/?shot#caja",
+   "wait": 1800,
+   "eval": [
+    "[...document.querySelectorAll(\"[data-act=add]\")].slice(0,4).forEach(b=>b.click())"
+   ],
+   "after_wait": 900
+  },
+  {
+   "name": "02-resumen",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/01-tiendas-minimarkets/?shot#inicio",
+   "wait": 1800
+  },
+  {
+   "name": "03-inventario",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/01-tiendas-minimarkets/?shot#inventario",
+   "wait": 1800
+  },
+  {
+   "name": "04-ventas",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/01-tiendas-minimarkets/?shot#ventas",
+   "wait": 1800
+  }
+ ]
+}

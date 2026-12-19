@@ -1,0 +1,1 @@
+{"slug": "kira-store", "scheme": "light", "width": 1280, "height": 800, "steps": [{"goto": "http://localhost/PersonalProjects/ventas-redes/demos/04-tiendas-de-ropa/?shot#tienda"}, {"wait": 1200}, {"mark": 1}, {"wait": 4500}, {"scroll": 520}, {"wait": 1500}, {"goto": "http://localhost/PersonalProjects/ventas-redes/demos/04-tiendas-de-ropa/?shot#productos"}, {"wait": 2500}]}

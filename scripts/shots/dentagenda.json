@@ -1,0 +1,27 @@
+{
+ "slug": "dentagenda",
+ "scheme": "light",
+ "shots": [
+  {
+   "name": "01-agenda",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/11-consultorios-dentistas/?shot#agenda",
+   "wait": 1800,
+   "after_wait": 1200
+  },
+  {
+   "name": "02-historia-clinica",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/11-consultorios-dentistas/?shot#pacientes",
+   "wait": 1800
+  },
+  {
+   "name": "03-recordatorios",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/11-consultorios-dentistas/?shot#recordatorios",
+   "wait": 1800
+  },
+  {
+   "name": "04-pagos",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/11-consultorios-dentistas/?shot#pagos",
+   "wait": 1800
+  }
+ ]
+}

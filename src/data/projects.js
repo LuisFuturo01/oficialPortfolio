@@ -22,6 +22,7 @@ const shots = (slug, items) => {
 
 export const CATEGORIES = [
   { id: 'all', es: 'Todos', en: 'All' },
+  { id: 'rubros', es: 'Sistemas por rubro', en: 'Industry systems' },
   { id: 'business', es: 'Sistemas empresariales', en: 'Business systems' },
   { id: 'web', es: 'Web & E-commerce', en: 'Web & E-commerce' },
   { id: 'ai', es: 'IA & Datos', en: 'AI & Data' },
@@ -31,40 +32,274 @@ export const CATEGORIES = [
 ];
 
 export const projects = [
-  // ------------------------------------------------------------------ 0
-  {
-    slug: 'sistemas-negocios',
-    category: 'business',
-    featured: true,
-    year: 2026,
-    name: { es: 'Sistemas a medida — 13 demos', en: 'Custom business systems — 13 demos' },
-    tagline: {
-      es: 'Un sistema para cada rubro: pruébalos en vivo como si fuera tu negocio.',
-      en: 'One system per industry: try them live as if it were your own business.',
+  // ------------------------------------------------------------------ Sistemas por rubro
+  // Demos en vivo servidas desde /demos (se copian con scripts/sync-demos.py). Sin enlace al código.
+  ...[
+    {
+      slug: 'menuqr-restaurantes', dir: '02-restaurantes-menu-qr', featured: true,
+      name: { es: 'MenúQR — Restaurantes', en: 'MenúQR — Restaurants' },
+      tagline: { es: 'Carta en 3D, pedidos desde la mesa con QR y cocina en vivo.', en: '3D menu, table ordering by QR and a live kitchen board.' },
+      description: {
+        es: 'Sistema para restaurantes y cafeterías: el cliente escanea el QR de su mesa, ve los platos con foto en una vitrina 3D giratoria y pide desde el celular. El pedido llega al instante a cocina, donde cada ticket muestra cuánto tiempo lleva esperando. El dueño cambia precios y platos en segundos.',
+        en: 'System for restaurants and cafés: customers scan their table’s QR, browse the dishes with photos on a rotating 3D showcase and order from their phone. Orders reach the kitchen instantly, where each ticket shows how long it has been waiting. The owner updates prices and dishes in seconds.',
+      },
+      features: {
+        es: ['Vitrina 3D de platos que gira sola o con el dedo', 'Ficha de cada plato con ingredientes y vapor animado', 'Pedidos por mesa que llegan a cocina con temporizador', 'Editor de menú y QR por mesa con estadísticas'],
+        en: ['3D dish showcase that spins on its own or by swipe', 'Dish card with ingredients and animated steam', 'Table orders that reach the kitchen with a timer', 'Menu editor and per-table QR codes with stats'],
+      },
+      tags: { es: ['Vitrina 3D', 'Menú QR', 'Pedidos a cocina', 'Estadísticas'], en: ['3D showcase', 'QR menu', 'Kitchen orders', 'Statistics'] },
+      shots: [
+        ['01-vitrina-3d', 'Vitrina 3D giratoria de platos', 'Rotating 3D dish showcase'],
+        ['02-menu-cliente', 'Lo que ve el cliente al escanear el QR', 'What customers see after scanning the QR'],
+        ['03-pedidos-cocina', 'Pedidos por mesa en cocina con temporizador', 'Kitchen orders by table with timer'],
+        ['04-qr-estadisticas', 'QR por mesa y estadísticas', 'Per-table QR and statistics'],
+      ],
     },
-    description: {
-      es: '13 demos interactivas de sistemas para negocios de Bolivia: minimarkets, restaurantes con menú QR, colegios, tiendas de ropa, atención con IA, bordados, farmacias, ferreterías, talleres, gimnasios, dentistas, distribuidoras y salones. Cada una tiene su propio diseño y un efecto que la distingue, como una vitrina 3D de platos, un mapa 3D del almacén, el escáner del vehículo o la ruta del vendedor en vivo. Todo funciona en el navegador sin instalar nada.',
-      en: '13 interactive demos of business systems for Bolivian businesses: minimarkets, restaurants with QR menus, schools, clothing stores, AI customer service, embroidery, pharmacies, hardware stores, garages, gyms, dentists, distributors and salons. Each one has its own design and a signature effect, such as a 3D dish showcase, a 3D warehouse map, a vehicle scanner or the salesperson’s live route. Everything runs in the browser with nothing to install.',
+    {
+      slug: 'ventafacil-pos', dir: '01-tiendas-minimarkets',
+      name: { es: 'VentaFácil — Minimarkets', en: 'VentaFácil — Minimarkets' },
+      tagline: { es: 'Caja rápida, stock bajo control y ganancias del día.', en: 'Fast checkout, stock under control and daily profit.' },
+      description: {
+        es: 'Punto de venta para tiendas de barrio y minimarkets: se cobra con lector de código de barras o tocando el producto, el ticket se imprime al instante y el stock se descuenta solo. Avisa qué productos se están acabando y muestra cuánto se vendió y ganó en el día y la semana.',
+        en: 'Point of sale for corner stores and minimarkets: checkout with a barcode scanner or by tapping the product, the receipt prints instantly and stock is deducted automatically. It flags products that are running out and shows what was sold and earned per day and week.',
+      },
+      features: {
+        es: ['Caja con lector de código de barras y búsqueda', 'Ticket de venta con animación de impresión', 'Alertas de productos por acabarse', 'Historial y reportes de ventas'],
+        en: ['Checkout with barcode scanner and search', 'Sales receipt with a printing animation', 'Low-stock alerts', 'Sales history and reports'],
+      },
+      tags: { es: ['Punto de venta', 'Código de barras', 'Inventario', 'Reportes'], en: ['Point of sale', 'Barcode', 'Inventory', 'Reports'] },
+      shots: [
+        ['01-caja', 'Caja: venta en curso', 'Checkout: sale in progress'],
+        ['02-resumen', 'Resumen del día', 'Daily summary'],
+        ['03-inventario', 'Inventario con alertas de stock', 'Inventory with stock alerts'],
+        ['04-ventas', 'Historial de ventas', 'Sales history'],
+      ],
     },
-    features: {
-      es: ['Vitrina 3D giratoria de platos con menú QR y pedidos en vivo a cocina', 'Mapa 3D del almacén, escáner del vehículo y ruta del vendedor en vivo', 'Credencial holográfica con QR, reservas online y control de acceso', 'Diseño, paleta y tipografía propios en cada sistema, con tema claro/oscuro', 'Datos de prueba que se guardan en el navegador y se reinician con un clic'],
-      en: ['Rotating 3D dish showcase with QR menu and live kitchen orders', '3D warehouse map, vehicle scanner and live salesperson route', 'Holographic ID card with QR, online bookings and access control', 'Unique design, palette and typography per system, with light/dark theme', 'Sample data kept in the browser and reset with one click'],
+    {
+      slug: 'educontrol-colegios', dir: '03-colegios-institutos',
+      name: { es: 'EduControl — Colegios', en: 'EduControl — Schools' },
+      tagline: { es: 'Pensiones, notas y padres conectados en un solo lugar.', en: 'Tuition, grades and parents connected in one place.' },
+      description: {
+        es: 'Sistema para unidades educativas e institutos: controla pensiones y morosos, registra notas y genera la libreta sola. Los padres tienen su propia app para ver pagos, notas y comunicados, y cada estudiante tiene una credencial digital holográfica con QR.',
+        en: 'System for schools and institutes: tracks tuition and late payers, records grades and builds the report card automatically. Parents get their own app to see payments, grades and announcements, and every student has a holographic digital ID card with a QR code.',
+      },
+      features: {
+        es: ['Panel de dirección con recaudación y morosidad', 'Control de pensiones con recibos', 'Registro de notas y libreta automática', 'App de padres con credencial 3D y QR'],
+        en: ['Principal dashboard with collections and arrears', 'Tuition tracking with receipts', 'Grade book and automatic report cards', 'Parents app with 3D ID card and QR'],
+      },
+      tags: { es: ['Pensiones', 'Notas', 'App de padres', 'Credencial QR'], en: ['Tuition', 'Grades', 'Parents app', 'QR ID card'] },
+      shots: [
+        ['01-panel', 'Panel de dirección', 'Principal dashboard'],
+        ['02-app-padres', 'App de padres y credencial digital', 'Parents app and digital ID card'],
+        ['03-pensiones', 'Control de pensiones', 'Tuition tracking'],
+        ['04-notas', 'Registro de notas', 'Grade book'],
+      ],
     },
-    stack: ['HTML', 'CSS', 'JavaScript'],
-    links: { github: null, demo: 'https://demos-sistemas-negocios.vercel.app/' },
-    private: true,
-    shots: shots('sistemas-negocios', [
-      ['01-indice', 'Índice: elige el sistema de tu rubro', 'Index: pick the system for your industry'],
-      ['02-restaurante-vitrina-3d', 'Restaurante: vitrina 3D de platos', 'Restaurant: 3D dish showcase'],
-      ['03-tienda-ropa', 'Tienda de ropa online con carrusel 3D', 'Online clothing store with 3D carousel'],
-      ['04-ferreteria-mapa', 'Ferretería: búsqueda y mapa 3D del almacén', 'Hardware store: search and 3D warehouse map'],
-      ['05-taller-escaner', 'Taller: historial por placa con escáner del vehículo', 'Garage: history by plate with vehicle scanner'],
-      ['06-farmacia', 'Farmacia: salud del inventario y vencimientos', 'Pharmacy: inventory health and expirations'],
-      ['07-colegio-credencial', 'Colegio: app de padres y credencial con QR', 'School: parents app and QR ID card'],
-      ['08-distribuidora-ruta', 'Distribuidora: pedidos y ruta en vivo', 'Distributor: orders and live route'],
-      ['09-salon-reservas', 'Salón: reservas online que llegan a la agenda', 'Salon: online bookings that land in the schedule'],
-    ]),
-  },
+    {
+      slug: 'kira-store', dir: '04-tiendas-de-ropa',
+      name: { es: 'Kira Store — Tiendas de ropa', en: 'Kira Store — Clothing stores' },
+      tagline: { es: 'Tienda online con pedidos por WhatsApp y stock por talla.', en: 'Online store with WhatsApp orders and stock by size.' },
+      description: {
+        es: 'Tienda online para marcas de ropa: catálogo con carrusel 3D, tallas y colores, y pedidos que llegan directo al WhatsApp del negocio. Desde el panel se controlan los pedidos y el stock de cada prenda por talla y color.',
+        en: 'Online store for clothing brands: catalog with a 3D carousel, sizes and colors, and orders that go straight to the business’s WhatsApp. The dashboard tracks orders and the stock of each item by size and color.',
+      },
+      features: {
+        es: ['Portada con carrusel 3D de prendas', 'Vista rápida de cada prenda con tallas y colores', 'Pedidos directo al WhatsApp del negocio', 'Stock por talla y color con resumen de ventas'],
+        en: ['Homepage with a 3D clothing carousel', 'Quick view of each item with sizes and colors', 'Orders straight to the business’s WhatsApp', 'Stock by size and color with a sales summary'],
+      },
+      tags: { es: ['Tienda online', 'Carrusel 3D', 'Pedidos WhatsApp', 'Stock por talla'], en: ['Online store', '3D carousel', 'WhatsApp orders', 'Stock by size'] },
+      shots: [
+        ['01-tienda-online', 'Tienda online (vista del cliente)', 'Online store (customer view)'],
+        ['02-resumen', 'Resumen de ventas', 'Sales summary'],
+        ['03-stock', 'Productos y stock por talla', 'Products and stock by size'],
+        ['04-pedidos', 'Pedidos recibidos', 'Incoming orders'],
+      ],
+    },
+    {
+      slug: 'asistente-ia', dir: '05-atencion-con-ia',
+      name: { es: 'Asistente IA — Atención al cliente', en: 'AI Assistant — Customer service' },
+      tagline: { es: 'Responde a tus clientes las 24 horas con la información de tu negocio.', en: 'Answers your customers 24/7 with your business’s information.' },
+      description: {
+        es: 'Asistente con inteligencia artificial que atiende a los clientes en el chat: responde precios, horarios y dudas con lo que el negocio le enseña, agenda citas y avisa cuando hace falta una persona. El panel muestra los clientes captados y las métricas de atención.',
+        en: 'AI assistant that serves customers in chat: answers prices, hours and questions using what the business teaches it, books appointments and flags when a person is needed. The dashboard shows captured leads and service metrics.',
+      },
+      features: {
+        es: ['Chat que responde en vivo, letra por letra', 'Base de conocimiento editable por el negocio', 'Captación de clientes y estado de cada uno', 'Métricas de conversaciones y confianza'],
+        en: ['Chat that answers live, word by word', 'Knowledge base the business can edit', 'Lead capture with status per customer', 'Conversation and confidence metrics'],
+      },
+      tags: { es: ['Inteligencia artificial', 'Chat 24/7', 'Clientes', 'Métricas'], en: ['Artificial intelligence', '24/7 chat', 'Leads', 'Metrics'] },
+      shots: [
+        ['01-chat', 'Conversación con el asistente', 'Conversation with the assistant'],
+        ['02-conocimiento', 'Lo que sabe el asistente', 'What the assistant knows'],
+        ['03-clientes', 'Clientes y chats', 'Customers and chats'],
+        ['04-metricas', 'Métricas de atención', 'Service metrics'],
+      ],
+    },
+    {
+      slug: 'bordacotiza', dir: '06-bordados-confeccion',
+      name: { es: 'BordaCotiza — Bordados', en: 'BordaCotiza — Embroidery' },
+      tagline: { es: 'Sube el logo y obtén colores, puntadas y precio al instante.', en: 'Upload the logo and get colors, stitches and price instantly.' },
+      description: {
+        es: 'Cotizador para talleres de bordado y confección: analiza el logo del cliente, calcula colores y puntadas, y da el precio según prenda, ubicación y cantidad. Muestra una vista previa del logo bordándose sobre la prenda y deja la cotización lista para enviar.',
+        en: 'Quoting tool for embroidery and garment workshops: analyzes the customer’s logo, estimates colors and stitches, and prices it by garment, placement and quantity. It previews the logo being stitched onto the garment and leaves the quote ready to send.',
+      },
+      features: {
+        es: ['Análisis automático del logo', 'Vista previa del bordado sobre la prenda', 'Precio por cantidad y ubicación al instante', 'Historial de cotizaciones y tarifas editables'],
+        en: ['Automatic logo analysis', 'Embroidery preview on the garment', 'Instant pricing by quantity and placement', 'Quote history and editable rates'],
+      },
+      tags: { es: ['Cotizador', 'Análisis de logo', 'Vista previa', 'Tarifas'], en: ['Quoting', 'Logo analysis', 'Live preview', 'Rates'] },
+      shots: [
+        ['01-cotizacion', 'Cotización con vista previa del bordado', 'Quote with embroidery preview'],
+        ['02-cotizaciones', 'Historial de cotizaciones', 'Quote history'],
+        ['03-tarifas', 'Tarifas del taller', 'Workshop rates'],
+      ],
+    },
+    {
+      slug: 'farmacontrol', dir: '07-farmacias',
+      name: { es: 'FarmaControl — Farmacias', en: 'FarmaControl — Pharmacies' },
+      tagline: { es: 'Que no se venza ni un medicamento en el estante.', en: 'Not a single medicine expires on the shelf.' },
+      description: {
+        es: 'Sistema para farmacias que controla cada lote: avisa lo que está por vencer, la venta rápida saca primero lo que vence antes y el inventario muestra el estado de todos los lotes con indicadores de salud.',
+        en: 'Pharmacy system that tracks every batch: it warns about what is about to expire, quick sale picks the earliest-expiring batch first and the inventory shows the health of every batch at a glance.',
+      },
+      features: {
+        es: ['Indicadores de salud del inventario', 'Alertas de vencimiento por lote', 'Venta rápida que descuenta el lote correcto', 'Inventario con lotes y existencias'],
+        en: ['Inventory health indicators', 'Expiry alerts per batch', 'Quick sale that deducts the right batch', 'Inventory with batches and stock'],
+      },
+      tags: { es: ['Vencimientos', 'Lotes', 'Venta rápida', 'Inventario'], en: ['Expirations', 'Batches', 'Quick sale', 'Inventory'] },
+      shots: [
+        ['01-resumen', 'Resumen y salud del inventario', 'Summary and inventory health'],
+        ['02-vencimientos', 'Lotes por vencer', 'Batches about to expire'],
+        ['03-venta-rapida', 'Venta rápida', 'Quick sale'],
+        ['04-inventario', 'Inventario por lotes', 'Inventory by batch'],
+      ],
+    },
+    {
+      slug: 'ferrestock', dir: '08-ferreterias-repuestos',
+      name: { es: 'FerreStock — Ferreterías', en: 'FerreStock — Hardware stores' },
+      tagline: { es: 'Encuentra cualquier producto en un segundo y sabe en qué estante está.', en: 'Find any product in a second and know which shelf it is on.' },
+      description: {
+        es: 'Sistema para ferreterías y casas de repuestos: búsqueda instantánea por nombre, medida o como lo pide el cliente, con un mapa 3D del almacén que marca el estante. Maneja precio por mayor y menor, productos por reponer y el cierre de caja del día.',
+        en: 'System for hardware and spare-parts stores: instant search by name, size or however the customer asks, with a 3D warehouse map that marks the shelf. It handles wholesale and retail prices, items to restock and the daily cash close.',
+      },
+      features: {
+        es: ['Búsqueda instantánea que entiende cómo piden los clientes', 'Mapa 3D del almacén con el estante marcado', 'Precio por mayor y por menor', 'Lista de reposición y cierre de caja'],
+        en: ['Instant search that understands how customers ask', '3D warehouse map with the shelf marked', 'Wholesale and retail prices', 'Restock list and cash close'],
+      },
+      tags: { es: ['Búsqueda rápida', 'Mapa 3D', 'Precio por mayor', 'Caja'], en: ['Fast search', '3D map', 'Wholesale price', 'Cash register'] },
+      shots: [
+        ['01-busqueda-mapa', 'Búsqueda y mapa 3D del almacén', 'Search and 3D warehouse map'],
+        ['02-venta', 'Venta actual', 'Current sale'],
+        ['03-por-reponer', 'Productos por reponer', 'Items to restock'],
+        ['04-caja', 'Caja y cierre del día', 'Cash register and daily close'],
+      ],
+    },
+    {
+      slug: 'tallerpro', dir: '09-talleres-mecanicos',
+      name: { es: 'TallerPro — Talleres mecánicos', en: 'TallerPro — Auto repair shops' },
+      tagline: { es: 'Cada vehículo, su orden de trabajo y su historial por placa.', en: 'Every vehicle, its work order and its history by plate.' },
+      description: {
+        es: 'Sistema para talleres mecánicos: tablero de vehículos por etapa, órdenes de trabajo con repuestos y mano de obra, y el historial de cada auto por placa con un escáner que marca las zonas reparadas. Avisa al cliente cuando su vehículo está listo.',
+        en: 'System for auto repair shops: vehicle board by stage, work orders with parts and labor, and each car’s history by plate with a scanner that marks repaired areas. It notifies the customer when the vehicle is ready.',
+      },
+      features: {
+        es: ['Tablero de vehículos por etapa', 'Escáner del vehículo con zonas atendidas', 'Órdenes con repuestos, mano de obra y cobro', 'Aviso al cliente cuando está listo'],
+        en: ['Vehicle board by stage', 'Vehicle scanner with serviced areas', 'Work orders with parts, labor and billing', 'Customer notice when it is ready'],
+      },
+      tags: { es: ['Órdenes de trabajo', 'Historial por placa', 'Escáner', 'Cobros'], en: ['Work orders', 'History by plate', 'Scanner', 'Billing'] },
+      shots: [
+        ['01-tablero', 'Vehículos en el taller por etapa', 'Vehicles in the shop by stage'],
+        ['02-escaner-vehiculo', 'Historial por placa con escáner', 'History by plate with scanner'],
+        ['03-ordenes-cobros', 'Órdenes y cobros', 'Orders and billing'],
+        ['04-resumen', 'Resumen del taller', 'Shop summary'],
+      ],
+    },
+    {
+      slug: 'gymaccess', dir: '10-gimnasios',
+      name: { es: 'GymAccess — Gimnasios', en: 'GymAccess — Gyms' },
+      tagline: { es: 'Ingreso con QR y membresías bajo control.', en: 'QR check-in and memberships under control.' },
+      description: {
+        es: 'Sistema para gimnasios: el socio ingresa con QR o código y la recepción ve al instante si su membresía está vigente. Avisa de membresías por vencer, registra renovaciones y pagos, y muestra la asistencia por hora.',
+        en: 'System for gyms: members check in with a QR or code and the front desk instantly sees whether the membership is active. It flags memberships about to expire, records renewals and payments, and shows attendance by hour.',
+      },
+      features: {
+        es: ['Control de acceso con QR y respuesta animada', 'Alertas de membresías por vencer', 'Planes, renovaciones y pagos', 'Asistencia y personas entrenando ahora'],
+        en: ['QR access control with animated response', 'Expiring membership alerts', 'Plans, renewals and payments', 'Attendance and people training now'],
+      },
+      tags: { es: ['Acceso QR', 'Membresías', 'Pagos', 'Asistencia'], en: ['QR access', 'Memberships', 'Payments', 'Attendance'] },
+      shots: [
+        ['01-acceso', 'Recepción: control de acceso', 'Front desk: access control'],
+        ['02-socios', 'Socios', 'Members'],
+        ['03-planes-pagos', 'Planes y pagos', 'Plans and payments'],
+        ['04-resumen', 'Resumen del gimnasio', 'Gym summary'],
+      ],
+    },
+    {
+      slug: 'dentagenda', dir: '11-consultorios-dentistas',
+      name: { es: 'DentAgenda — Consultorios', en: 'DentAgenda — Dental clinics' },
+      tagline: { es: 'Agenda, historia clínica y recordatorios que bajan las faltas.', en: 'Schedule, clinical records and reminders that cut no-shows.' },
+      description: {
+        es: 'Sistema para consultorios dentales y médicos: agenda por profesional, historia clínica con odontograma interactivo, recordatorios de citas por WhatsApp y control de pagos y saldos de cada paciente.',
+        en: 'System for dental and medical practices: schedule per practitioner, clinical records with an interactive dental chart, appointment reminders via WhatsApp and payment and balance tracking per patient.',
+      },
+      features: {
+        es: ['Agenda del día por profesional', 'Historia clínica con odontograma interactivo', 'Recordatorios de citas por WhatsApp', 'Pagos y saldos por paciente'],
+        en: ['Daily schedule per practitioner', 'Clinical records with interactive dental chart', 'Appointment reminders via WhatsApp', 'Payments and balances per patient'],
+      },
+      tags: { es: ['Agenda', 'Odontograma', 'Recordatorios', 'Pagos'], en: ['Scheduling', 'Dental chart', 'Reminders', 'Payments'] },
+      shots: [
+        ['01-agenda', 'Agenda del día', 'Daily schedule'],
+        ['02-historia-clinica', 'Pacientes e historia clínica', 'Patients and clinical records'],
+        ['03-recordatorios', 'Recordatorios de citas', 'Appointment reminders'],
+        ['04-pagos', 'Pagos y saldos', 'Payments and balances'],
+      ],
+    },
+    {
+      slug: 'preventago', dir: '12-distribuidoras',
+      name: { es: 'PreventaGo — Distribuidoras', en: 'PreventaGo — Distributors' },
+      tagline: { es: 'Tus vendedores toman pedidos en ruta y llegan al instante a la oficina.', en: 'Your sales reps take orders on the road and they reach the office instantly.' },
+      description: {
+        es: 'Sistema de preventa para distribuidoras: el vendedor toma pedidos desde el celular en cada tienda, incluso sin señal, y la oficina los recibe en vivo. Muestra la ruta del vendedor en el mapa, las cuentas por cobrar y reportes por vendedor y producto.',
+        en: 'Pre-sales system for distributors: reps take orders on their phone at each store, even without signal, and the office receives them live. It shows the rep’s route on a map, accounts receivable and reports by rep and product.',
+      },
+      features: {
+        es: ['App del vendedor que funciona sin señal', 'Pedidos en vivo en la oficina', 'Mapa de la ruta con el camión en movimiento', 'Cuentas por cobrar y reportes'],
+        en: ['Sales rep app that works offline', 'Live orders at the office', 'Route map with the moving truck', 'Accounts receivable and reports'],
+      },
+      tags: { es: ['Preventa', 'Sin señal', 'Ruta en vivo', 'Por cobrar'], en: ['Pre-sales', 'Offline', 'Live route', 'Receivables'] },
+      shots: [
+        ['01-ruta-en-vivo', 'App del vendedor y ruta en vivo', 'Sales rep app and live route'],
+        ['02-pedidos', 'Pedidos recibidos', 'Incoming orders'],
+        ['03-por-cobrar', 'Cuentas por cobrar', 'Accounts receivable'],
+        ['04-reportes', 'Vendedores y productos', 'Reps and products'],
+      ],
+    },
+    {
+      slug: 'studiobook', dir: '13-salones-barberias',
+      name: { es: 'StudioBook — Salones y barberías', en: 'StudioBook — Salons and barbershops' },
+      tagline: { es: 'Tus clientes reservan solos y tú controlas caja y comisiones.', en: 'Clients book on their own while you control sales and commissions.' },
+      description: {
+        es: 'Sistema para salones de belleza y barberías: los clientes reservan desde el celular y la cita aparece sola en la agenda del estilista. Lleva la caja del día, calcula las comisiones de cada estilista y guarda las preferencias de cada cliente.',
+        en: 'System for beauty salons and barbershops: clients book from their phone and the appointment lands in the stylist’s schedule automatically. It runs the daily register, calculates each stylist’s commission and keeps every client’s preferences.',
+      },
+      features: {
+        es: ['Reservas online con ticket de cita', 'Agenda por estilista que se llena sola', 'Caja del día y comisiones automáticas', 'Clientes con sus preferencias'],
+        en: ['Online bookings with an appointment ticket', 'Stylist schedule that fills itself', 'Daily register and automatic commissions', 'Clients with their preferences'],
+      },
+      tags: { es: ['Reservas online', 'Agenda', 'Comisiones', 'Clientes'], en: ['Online booking', 'Scheduling', 'Commissions', 'Clients'] },
+      shots: [
+        ['01-reserva-online', 'Reserva online y agenda en vivo', 'Online booking and live schedule'],
+        ['02-agenda', 'Agenda por estilista', 'Schedule per stylist'],
+        ['03-caja', 'Caja del día', 'Daily register'],
+        ['04-comisiones', 'Comisiones por estilista', 'Commissions per stylist'],
+      ],
+    },
+  ].map(({ dir, shots: items, ...p }) => ({
+    category: 'rubros', featured: false, year: 2026, stack: [], hideCode: true,
+    links: { github: null, demo: `/demos/${dir}/` },
+    ...p,
+    shots: shots(p.slug, items),
+  })),
   // ------------------------------------------------------------------ 1
   {
     slug: 'snowy-ventas',
@@ -964,7 +1199,8 @@ export const projects = [
 
 // Mini-demos en video (WebM VP9): web con scripts/record_demo.py, apps Android con scripts/adb_record.py
 const VIDEOS = new Set([
-  'sistemas-negocios', 'snowy-ventas', 'zequitex-ecommerce', 'cotizador-zequitex', 'gestion-universitaria', 'dental-crm', 'radioguard',
+  'menuqr-restaurantes', 'ventafacil-pos', 'educontrol-colegios', 'kira-store', 'asistente-ia', 'bordacotiza', 'farmacontrol',
+  'ferrestock', 'tallerpro', 'gymaccess', 'dentagenda', 'preventago', 'studiobook', 'snowy-ventas', 'zequitex-ecommerce', 'cotizador-zequitex', 'gestion-universitaria', 'dental-crm', 'radioguard',
   'ajedrez-3d', 'campus-3d', 'catalogo-interactivo', 'shaffer-laws', 'pizarra-tactica', 'poisson', 'integrales',
   'hybrid-quant', 'agua-segura-edo', 'kero-tiwanaku', 'stochastigrid', 'cohete-rk4', 'desafio-financiero',
   'ares-twin', 'abogados-jr', 'umsenos-nuclear', 'sportadmin', 'locky', 'kivva', 'luchopolis',

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FarmaControl · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_core/app.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+  .exp { display: flex; align-items: center; gap: 10px; min-width: 150px; }
+  .exp .prog { flex: 1; }
+  .alert-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .ab { border-radius: 18px; padding: 16px 18px; border: 1px solid; cursor: pointer; text-align: left; background:var(--card); }
+  .ab b { display: block; font-size: 28px; letter-spacing: -.8px; }
+  .ab.on { box-shadow: 0 0 0 3px currentColor inset; }
+  .sale { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
+  .res .li { cursor: pointer; border-radius: 12px; padding: 12px; margin: 0 -12px; border: 0; }
+  .res .li:hover { background: var(--card2); }
+  .rx { font-size: 10.5px; font-weight: 800; background: var(--t-bad2); color:var(--c-bad); border-radius: 6px; padding: 2px 6px; }
+  .fefo { font-size: 11.5px; color:var(--c-teal); background: var(--t-teal2); border-radius: 8px; padding: 4px 8px; display: inline-block; margin-top: 4px; }
+  @media (max-width: 1100px) { .sale { grid-template-columns: minmax(0, 1fr); } .alert-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<script src="../_core/app.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

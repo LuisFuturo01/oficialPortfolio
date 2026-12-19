@@ -1,0 +1,95 @@
+/* FarmaControl · clínico: riel lateral con íconos, barra de búsqueda, tarjetas planas y densas */
+:root {
+  --font: "IBM Plex Sans", system-ui, sans-serif;
+  --bg: #f2f6f5; --card: #ffffff; --card2: #f6faf9; --hover: #edf5f3; --track: #e3ecea; --in-bg: #f6faf9;
+  --line: #dbe6e3; --line2: #eaf1ef; --line3: #bfd0cc; --ink: #0d2420; --ink2: #2c4642; --muted: #5f7a75; --muted2: #94aaa6;
+  --r: 8px; --r2: 6px; --r3: 5px; --sh: none;
+}
+[data-theme="dark"] {
+  --bg: #071412; --card: #0c1d1a; --card2: #0f2421; --hover: #132b27; --track: #16302c; --in-bg: #0a1916;
+  --line: #193430; --line2: #132a26; --line3: #25463f; --ink: #e2f2ee; --ink2: #b7d1cb; --muted: #7c9c96; --muted2: #557570;
+}
+.fc-app { display: grid; grid-template-columns: 92px minmax(0, 1fr); min-height: 100vh; }
+.fc-rail { position: sticky; top: 0; height: 100vh; background: var(--card); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; padding: 16px 0; gap: 14px; }
+.fc-cross { width: 46px; height: 46px; display: grid; place-items: center; }
+.fc-cross i { width: 42px; height: 42px; background: var(--a); clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%); display: block; }
+.fc-nav { gap: 4px; width: 100%; padding: 0 10px; }
+.fc-nav a { flex-direction: column; gap: 4px; padding: 11px 2px; border-radius: 8px; font-size: 11px; font-weight: 500; color: var(--muted); text-align: center; }
+.fc-nav a:hover { background: var(--hover); color: var(--ink); }
+.fc-nav a.on { background: color-mix(in srgb, var(--a) 12%, var(--card)); color: var(--a); font-weight: 600; }
+.fc-nav a.on::before { left: -10px; top: 8px; bottom: 8px; width: 3px; background: var(--a); }
+.fc-nav a .cnt { position: absolute; top: 4px; right: 12px; margin: 0; }
+.fc-main { min-width: 0; }
+.fc-top { position: sticky; top: 0; z-index: 40; height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 24px; background: var(--card); border-bottom: 1px solid var(--line); }
+.fc-top .biz { font-weight: 600; font-size: 15px; white-space: nowrap; }
+.fc-top .biz small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); }
+.fc-find { flex: 1; max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: 6px; background: var(--card2); border: 1px solid var(--line); color: var(--muted2); font-size: 13.5px; }
+.fc-find kbd { margin-left: auto; font: 600 11px var(--font); border: 1px solid var(--line3); border-radius: 4px; padding: 2px 6px; color: var(--muted); }
+.fc-top .ibtn { border-radius: 6px; width: 38px; height: 38px; }
+.fc-top .me { border-radius: 6px; }
+.fc-top .av { border-radius: 6px; }
+.fc-head { display: flex; align-items: center; gap: 12px; padding: 20px 24px 4px; }
+.fc-head h1 { font-size: 21px; font-weight: 600; letter-spacing: -.3px; }
+.fc-head span { font-size: 12.5px; color: var(--muted); border-left: 1px solid var(--line3); padding-left: 12px; }
+.fc-head .lic { margin-left: auto; font-size: 11.5px; color: var(--c-teal); background: var(--t-teal); border: 1px solid var(--t-teal2); border-radius: 4px; padding: 4px 8px; border-left: 1px solid var(--t-teal2); }
+.content { padding: 14px 24px 80px; gap: 16px; }
+
+/* Componentes planos y densos */
+.g { gap: 16px; }
+.card { padding: 16px 18px; }
+.card-h { margin-bottom: 12px; }
+.card-h h3 { font-size: 14px; font-weight: 600; }
+.kpi { padding: 14px 16px; gap: 12px; }
+.kpi::after { display: none; }
+.kpi .ic { width: 38px; height: 38px; border-radius: 6px; }
+.kpi b { font-size: 22px; font-weight: 600; }
+.btn { border-radius: 6px; background: var(--a); box-shadow: none; font-weight: 600; padding: 9px 14px; }
+.btn:hover { box-shadow: none; }
+.tip { border-radius: 6px; border-style: solid; background: var(--card); border-left: 3px solid var(--a); }
+.tbl { font-size: 13px; }
+.tbl th { font-size: 11px; padding: 8px 12px; }
+.tbl td { padding: 9px 12px; }
+.tbl tbody tr:nth-child(even) { background: var(--card2); }
+.badge { border-radius: 4px; }
+.thumb { border-radius: 6px; }
+.thumb:not(.pale) { background: color-mix(in srgb, var(--a) 12%, var(--card)); color: var(--a); box-shadow: none; }
+.thumb::after { display: none; }
+.thumb svg { filter: none; }
+.bars .bv { border-radius: 3px; }
+.ab { border-radius: 8px !important; }
+.modal { border-radius: 10px; }
+
+@media (max-width: 920px) {
+  .fc-app { grid-template-columns: minmax(0, 1fr); }
+  .fc-rail, .fc-find, .fc-top .me { display: none; }
+  .fc-top { padding: 0 14px; } .fc-top .biz { flex: 1; }
+  .fc-head { padding: 14px 14px 0; } .fc-head .lic, .fc-head span { display: none; }
+  .content { padding: 10px 14px 100px; }
+  .tabbar a.on { color: var(--a); }
+}
+
+/* ---------- Cápsula 3D y anillos de salud ---------- */
+@property --pv { syntax: "<number>"; inherits: false; initial-value: 0; }
+.fc-hero { display: flex; align-items: center; gap: 26px; padding: 18px 24px; overflow: hidden; position: relative; background: radial-gradient(circle at 8% 50%, color-mix(in srgb, var(--a) 14%, transparent), transparent 40%), var(--card); }
+.fc-hero-t { flex: 1; min-width: 0; } .fc-hero-t small { color: var(--muted); font-size: 12px; } .fc-hero-t h2 { font-size: 21px; margin: 4px 0; font-weight: 600; } .fc-hero-t h2 span { color: var(--a); }
+.cap3d { position: relative; width: 190px; height: 150px; flex: none; perspective: 700px; display: grid; place-items: center; }
+.cap-f { animation: capfloat 4s ease-in-out infinite; transform-style: preserve-3d; }
+.cap-r { position: relative; width: 140px; height: 60px; transform-style: preserve-3d; animation: caprot 9s linear infinite; }
+.cap-r i { position: absolute; left: 0; top: 50%; width: 140px; height: 14px; margin-top: -7px; backface-visibility: hidden; transform: rotateX(calc(var(--i) * 25.714deg)) translateZ(29px);
+  background: linear-gradient(90deg, var(--a) 0 49.5%, #0f172a 49.5% 50.5%, #f8fafc 50.5% 100%); filter: brightness(calc(.72 + .035 * var(--i))); }
+.cap-e { position: absolute; top: 50%; width: 58px; height: 58px; margin-top: -29px; border-radius: 50%; }
+.cap-e.l { left: -29px; transform: rotateY(-90deg); background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--a) 60%, #fff), var(--a) 70%); }
+.cap-e.r { right: -29px; transform: rotateY(90deg); background: radial-gradient(circle at 40% 35%, #fff, #cbd5e1 75%); }
+@keyframes caprot { 0% { transform: rotateZ(-24deg) rotateY(-32deg) rotateX(0); } 50% { transform: rotateZ(-24deg) rotateY(32deg) rotateX(180deg); } 100% { transform: rotateZ(-24deg) rotateY(-32deg) rotateX(360deg); } }
+@keyframes capfloat { 50% { transform: translateY(-10px); } }
+.cap-sh { position: absolute; bottom: 12px; left: 50%; width: 120px; height: 18px; margin-left: -60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.28), transparent); animation: capsh 4s ease-in-out infinite; }
+@keyframes capsh { 50% { transform: scale(.8); opacity: .6; } }
+.cap3d .dot { position: absolute; border-radius: 999px; background: var(--a2); opacity: .8; animation: capfloat 3s ease-in-out infinite; }
+.cap3d .d1 { width: 16px; height: 16px; left: 8px; top: 22px; } .cap3d .d2 { width: 22px; height: 10px; right: 6px; top: 34px; background: #f59e0b; animation-delay: -1s; } .cap3d .d3 { width: 12px; height: 12px; right: 26px; bottom: 30px; background: #fff; box-shadow: 0 0 0 1px var(--line3); animation-delay: -2s; }
+.rings { display: flex; gap: 14px; flex: none; }
+.ring { --pv: var(--v); width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--pv) * 1%), var(--track) 0); animation: ringin 1.6s cubic-bezier(.2,.8,.2,1) both; }
+.ring > div { width: 74px; height: 74px; border-radius: 50%; background: var(--card); display: grid; place-content: center; text-align: center; }
+.ring b { font-size: 20px; line-height: 1; } .ring small { font-size: 10.5px; color: var(--muted); }
+@keyframes ringin { from { --pv: 0; } }
+@media (max-width: 1100px) { .fc-hero { flex-wrap: wrap; } .rings { width: 100%; justify-content: space-around; } }
+@media (max-width: 600px) { .cap3d { width: 130px; height: 110px; transform: scale(.8); } .ring { width: 80px; height: 80px; } .ring > div { width: 64px; height: 64px; } .fc-hero { gap: 10px; padding: 16px; } .fc-hero-t h2 { font-size: 18px; } }

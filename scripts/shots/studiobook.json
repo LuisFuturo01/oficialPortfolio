@@ -1,0 +1,26 @@
+{
+ "slug": "studiobook",
+ "scheme": "light",
+ "shots": [
+  {
+   "name": "01-reserva-online",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/13-salones-barberias/?shot#reserva",
+   "wait": 1800
+  },
+  {
+   "name": "02-agenda",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/13-salones-barberias/?shot#agenda",
+   "wait": 1800
+  },
+  {
+   "name": "03-caja",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/13-salones-barberias/?shot#caja",
+   "wait": 1800
+  },
+  {
+   "name": "04-comisiones",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/13-salones-barberias/?shot#comisiones",
+   "wait": 1800
+  }
+ ]
+}

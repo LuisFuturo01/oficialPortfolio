@@ -1,0 +1,116 @@
+/* VentaFácil POS · estética de terminal de caja: oscuro, plano, cifras monoespaciadas */
+:root {
+  --font: "Space Grotesk", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  --bg: #eceef2; --card: #ffffff; --card2: #f5f6f8; --hover: #eef0f3; --track: #e4e7ec; --in-bg: #f5f6f8;
+  --line: #dde1e7; --line2: #eceef2; --line3: #c4cad3; --ink: #0b0e13; --ink2: #2a313c; --muted: #667085; --muted2: #98a2b3;
+  --r: 12px; --r2: 9px; --r3: 7px; --sh: none; --sh2: 0 30px 80px rgba(0,0,0,.35);
+  --on-a: #0b0e13;
+}
+[data-theme="dark"] {
+  --bg: #090b0f; --card: #11151b; --card2: #161b23; --hover: #1a2029; --track: #1d232d; --in-bg: #0d1116;
+  --line: #1e252f; --line2: #181d25; --line3: #2b3440; --ink: #e9edf2; --ink2: #b8c1cc; --muted: #7c8796; --muted2: #586273;
+  --soft: color-mix(in srgb, var(--a) 14%, var(--card));
+}
+body { font-feature-settings: "ss01"; }
+
+/* Estructura */
+.pos-app { min-height: 100vh; display: flex; flex-direction: column; }
+.pos-top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 18px; padding: 12px 22px; background: var(--card); border-bottom: 1px solid var(--line); }
+.pos-brand { display: flex; align-items: center; gap: 12px; min-width: 230px; }
+.pos-brand b { display: block; font-size: 17px; letter-spacing: -.4px; }
+.pos-brand small { color: var(--muted); font-size: 12px; }
+.pos-top .mark { border-radius: 10px; width: 40px; height: 40px; color: var(--on-a); box-shadow: none; }
+.pos-top .mark::after, .pos-top .mark::before { display: none; }
+.pos-nav { display: flex; flex-direction: row; gap: 4px; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin: 0 auto; }
+.pos-nav a { padding: 9px 16px; border-radius: 9px; color: var(--muted); font-weight: 600; font-size: 14px; gap: 9px; }
+.pos-nav a:hover { background: var(--hover); color: var(--ink); }
+.pos-nav a.on { background: var(--a); color: var(--on-a); }
+.pos-nav a.on::before { display: none; }
+.pos-nav a svg { width: 18px; height: 18px; }
+.pos-nav a .cnt { margin-left: 2px; }
+.pos-right { display: flex; align-items: center; gap: 10px; }
+.clock { font-family: var(--mono); font-size: 22px; font-weight: 600; letter-spacing: -.5px; padding: 0 8px; color: var(--ink); }
+.clock small { display: block; font-family: var(--font); font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; text-align: right; }
+.pos-top .ibtn { border-radius: 10px; background: var(--card2); }
+.pos-top .me { border-radius: 10px; background: var(--card2); }
+.pos-top .av { border-radius: 8px; color: var(--on-a); }
+.pos-sub { display: flex; align-items: center; gap: 14px; padding: 18px 22px 4px; flex-wrap: wrap; }
+.pos-sub h1 { font-size: 26px; letter-spacing: -.8px; }
+.pos-sub .d { color: var(--muted); font-size: 13px; }
+.pos-st { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--card); }
+.pos-st i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
+.content { padding: 14px 22px 90px; }
+
+/* Componentes con carácter de terminal */
+.card { box-shadow: none; }
+.card-h h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); font-weight: 700; }
+.btn { border-radius: 9px; background: var(--a); color: var(--on-a); box-shadow: none; font-weight: 700; }
+.btn:hover { filter: brightness(1.08); box-shadow: none; }
+.btn.lg { font-size: 17px; padding: 16px 22px; letter-spacing: -.2px; }
+.btn.ghost { background: var(--card2); }
+.btn.soft { background: color-mix(in srgb, var(--a) 16%, var(--card)); color: var(--ink); }
+.kpi { border-left: 3px solid var(--kc, var(--a)); }
+.kpi::after { display: none; }
+.kpi .ic { border-radius: 9px; background: transparent; border: 1px solid var(--line); }
+.kpi b, .pr, .tot b, .change b, .bars .bv span, .tbl td.right, .clock { font-family: var(--mono); letter-spacing: -.5px; }
+.kpi small { text-transform: uppercase; letter-spacing: .8px; font-size: 11px; font-weight: 700; }
+.bars .bv { border-radius: 4px 4px 2px 2px; background: color-mix(in srgb, var(--a) 22%, var(--card)); }
+.bars .bc.hi .bv { background: var(--a); box-shadow: none; }
+.chip { border-radius: 8px; font-family: var(--font); }
+.chip.on { background: var(--a); border-color: var(--a); color: var(--on-a); }
+.tip { border-radius: 10px; border-style: solid; }
+.tbl th { font-family: var(--mono); letter-spacing: 0; text-transform: none; font-size: 11.5px; }
+.badge { border-radius: 6px; font-family: var(--mono); font-weight: 600; font-size: 11px; }
+.thumb { border-radius: 9px; }
+.av { border-radius: 9px; }
+.modal { border-radius: 14px; }
+.toast { border-radius: 10px; }
+
+/* Caja: productos como teclas y ticket de papel */
+.pcard { border-radius: 12px !important; padding: 12px !important; }
+.pcard:hover { border-color: var(--a) !important; box-shadow: 0 0 0 1px var(--a) !important; transform: none !important; }
+.pcard .pr { color: var(--ink) !important; font-size: 16px !important; }
+.pcard .em { border-radius: 10px !important; }
+.cart { padding: 0 !important; overflow: hidden; background: #fbfaf6 !important; color: #1a1a1a; border: 0 !important; box-shadow: 0 20px 40px -20px rgba(0,0,0,.5) !important; --ink: #111; --muted: #6b6b6b; --line: #e2ddcf; --card: #fbfaf6; --card2: #f1eee5; --hover: #efebe0; }
+.cart::before { content: "MINIMARKET DON PEPE · CAJA 1"; display: block; font-family: var(--mono); font-size: 11.5px; text-align: center; letter-spacing: 1px; padding: 14px 16px 10px; border-bottom: 1px dashed #cfc8b3; color: #555; }
+.cart > * { margin-left: 18px; margin-right: 18px; }
+.cart > .card-h { margin-top: 12px; }
+.cart > .btn { margin-bottom: 18px; width: calc(100% - 36px); }
+.cart .cl { border-bottom-color: #ddd6c3 !important; }
+.cart .cl b, .cart .cl small { font-family: var(--mono); }
+.cart .qty { background: #fff; }
+.cart::after { content: ""; display: block; height: 12px; background: radial-gradient(circle at 6px -2px, var(--bg) 7px, transparent 7.5px) 0 0/12px 12px repeat-x; }
+.cart .card-h h3 { color: #111; }
+
+/* Tabbar y móvil */
+@media (max-width: 920px) {
+  .pos-top { padding: 10px 14px; gap: 10px; }
+  .pos-brand { min-width: 0; flex: 1; }
+  .pos-nav, .pos-top .me, .clock { display: none; }
+  .pos-sub { padding: 14px 14px 0; }
+  .pos-sub h1 { font-size: 21px; }
+  .pos-st { display: none; }
+  .content { padding: 10px 14px 100px; }
+  .tabbar { background: var(--card); }
+  .tabbar a.on { color: var(--ink); }
+  .tabbar a.on svg { color: var(--a); }
+}
+@media (max-width: 1180px) and (min-width: 921px) { .pos-nav a span { display: none; } .pos-brand { min-width: 0; } }
+
+/* ---------- Efectos: tarjetas 3D, láser del lector, ticket que se imprime ---------- */
+.pcard { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s ease-out, border-color .2s, box-shadow .2s; transform-style: preserve-3d; }
+.pcard .em { transform: translateZ(26px); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.pcard:hover .em { transform: translateZ(36px) scale(1.08) rotate(-4deg); }
+.pcard:active { transform: perspective(700px) scale(.96); }
+.cl.hit { animation: clhit .8s ease-out; }
+@keyframes clhit { 0% { background: color-mix(in srgb, var(--a) 30%, transparent); } 100% { background: transparent; } }
+.search.beam { position: relative; overflow: hidden; }
+.search.beam::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 3px; background: #ff2d55; box-shadow: 0 0 12px 3px #ff2d55, 0 0 30px 6px rgba(255,45,85,.5); animation: beam .7s ease-in-out 2 alternate; left: 0; }
+@keyframes beam { to { left: calc(100% - 3px); } }
+.printer { position: relative; padding-top: 18px; }
+.printer .slot { height: 16px; margin: 0 -4px; border-radius: 8px; background: linear-gradient(#0b0e13, #2a3140); box-shadow: inset 0 3px 6px rgba(0,0,0,.6), 0 2px 0 rgba(255,255,255,.08); position: relative; z-index: 2; }
+.printer .slot::after { content: ""; position: absolute; left: 10px; right: 10px; top: 7px; height: 2px; background: #000; border-radius: 2px; }
+.printer .paper { margin: -8px 10px 0; overflow: hidden; animation: printout 2.1s steps(18) both; transform-origin: top; }
+.printer .paper .ticket { animation: printshift 2.1s steps(18) both; }
+@keyframes printout { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes printshift { from { transform: translateY(-40px); } }

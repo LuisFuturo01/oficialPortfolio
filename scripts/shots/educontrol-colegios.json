@@ -1,0 +1,26 @@
+{
+ "slug": "educontrol-colegios",
+ "scheme": "light",
+ "shots": [
+  {
+   "name": "01-panel",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/03-colegios-institutos/?shot#inicio",
+   "wait": 1800
+  },
+  {
+   "name": "02-app-padres",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/03-colegios-institutos/?shot#padres",
+   "wait": 1800
+  },
+  {
+   "name": "03-pensiones",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/03-colegios-institutos/?shot#pensiones",
+   "wait": 1800
+  },
+  {
+   "name": "04-notas",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/03-colegios-institutos/?shot#notas",
+   "wait": 1800
+  }
+ ]
+}

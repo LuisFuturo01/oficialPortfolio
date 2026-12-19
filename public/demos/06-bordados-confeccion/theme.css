@@ -1,0 +1,76 @@
+/* BordaCotiza · taller de bordado: fondo de lino, costuras punteadas, títulos a mano */
+:root {
+  --font: "Outfit", system-ui, sans-serif; --hand: "Caveat", cursive;
+  --bg: #f4efe6; --card: #fffdf9; --card2: #f9f4ea; --hover: #f2ebdf; --track: #ebe2d3; --in-bg: #fffdf9;
+  --line: #e4d9c6; --line2: #efe7da; --line3: #cfc0a6; --ink: #2b211b; --ink2: #4d3f34; --muted: #8a796a; --muted2: #b3a493;
+  --r: 18px; --r2: 12px; --r3: 9px; --sh: 0 2px 0 #e4d9c6, 0 18px 30px -22px rgba(80,50,20,.35);
+  --thread: color-mix(in srgb, var(--a) 70%, #fff);
+}
+[data-theme="dark"] {
+  --bg: #1a1512; --card: #231c17; --card2: #2a221c; --hover: #30271f; --track: #342a22; --in-bg: #201a15;
+  --line: #3b3027; --line2: #2f261f; --line3: #54453a; --ink: #f6ece0; --ink2: #dccdbd; --muted: #a8968a; --muted2: #786a5e;
+  --sh: none; --thread: color-mix(in srgb, var(--a) 60%, #000);
+}
+body { background-color: var(--bg); background-image: repeating-linear-gradient(45deg, rgba(120,90,60,.035) 0 2px, transparent 2px 6px), repeating-linear-gradient(-45deg, rgba(120,90,60,.035) 0 2px, transparent 2px 6px); }
+
+/* Cabecera de taller */
+.bd-top { max-width: 1280px; margin: 0 auto; padding: 18px 28px; display: flex; align-items: center; gap: 16px; }
+.bd-brand { display: flex; align-items: center; gap: 12px; }
+.bd-brand .mark { border-radius: 50%; width: 50px; height: 50px; outline: 2px dashed var(--thread); outline-offset: 4px; box-shadow: none; }
+.bd-brand b { display: block; font-size: 20px; letter-spacing: -.4px; }
+.bd-brand small { color: var(--muted); font-size: 12.5px; }
+.bd-nav { flex-direction: row; gap: 8px; margin: 0 auto; background: var(--card); border-radius: 999px; padding: 6px; box-shadow: var(--sh); }
+.bd-nav a { border-radius: 999px; padding: 9px 18px; font-weight: 500; color: var(--ink2); gap: 8px; }
+.bd-nav a:hover { background: var(--hover); }
+.bd-nav a.on { background: var(--a); color: #fff; outline: 1.5px dashed rgba(255,255,255,.7); outline-offset: -5px; }
+.bd-nav a.on::before { display: none; }
+.bd-r { display: flex; gap: 8px; align-items: center; }
+.bd-r .ibtn, .bd-r .me { border-radius: 999px; background: var(--card); }
+.bd-hero { max-width: 1280px; margin: 6px auto 0; padding: 0 28px; }
+.bd-hero > div { position: relative; border-radius: 26px; overflow: hidden; min-height: 170px; display: flex; flex-direction: column; justify-content: center; padding: 26px 34px; background: linear-gradient(90deg, var(--card) 40%, color-mix(in srgb, var(--card) 40%, transparent) 70%, transparent), url(../assets/img/cover/06.jpg) right 30%/60% auto no-repeat, var(--card); box-shadow: var(--sh); }
+.bd-hero > div::after { content: ""; position: absolute; inset: 9px; border: 2px dashed var(--thread); border-radius: 19px; pointer-events: none; }
+.bd-hero .k { font-family: var(--hand); font-size: 26px; color: var(--a); line-height: 1; }
+.bd-hero h1 { font-size: 34px; letter-spacing: -1px; font-weight: 700; margin: 4px 0; }
+.bd-hero p { color: var(--muted); font-size: 14px; }
+.content { max-width: 1280px; margin: 0 auto; width: 100%; padding: 22px 28px 90px; }
+
+/* Costura en las tarjetas */
+.card { position: relative; border: 0; }
+.card::after { content: ""; position: absolute; inset: 7px; border: 1.5px dashed var(--line3); border-radius: calc(var(--r) - 6px); pointer-events: none; }
+.card.p0::after { inset: 6px; }
+.card-h h3 { font-family: var(--hand); font-size: 26px; font-weight: 700; letter-spacing: 0; color: var(--ink); }
+.btn { border-radius: 999px; }
+.btn:not(.ghost):not(.soft):not(.danger) { outline: 1.5px dashed rgba(255,255,255,.55); outline-offset: -5px; }
+.kpi::after { display: none; }
+.kpi .ic { border-radius: 50%; }
+.tip { background: var(--card); border: 2px dashed var(--thread); border-radius: 14px; }
+.chip.on { background: var(--a); border-color: var(--a); color: #fff; }
+.tbl th { background: transparent; }
+.drop { border-radius: 16px !important; }
+.samples button { border-style: dashed !important; }
+
+@media (max-width: 920px) {
+  .bd-top { padding: 12px 16px; } .bd-brand small, .bd-nav, .bd-r .me { display: none; } .bd-r { margin-left: auto; }
+  .bd-hero { padding: 0 16px; } .bd-hero > div { padding: 22px; min-height: 130px; background: var(--card); } .bd-hero h1 { font-size: 24px; }
+  .content { padding: 16px 16px 100px; }
+}
+
+/* ---------- Vista previa bordada sobre la prenda ---------- */
+.mock { perspective: 1000px; }
+.mock-in { position: relative; border-radius: 14px; overflow: hidden; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; box-shadow: 0 24px 40px -24px rgba(60,30,10,.5); }
+.mock-in .tee { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.emb { position: absolute; width: calc(var(--lw) * 100%); transform: translate(-50%, -50%); transition: width .2s; mix-blend-mode: multiply; }
+.emb img { display: block; width: 100%; filter: saturate(1.25) contrast(1.05) drop-shadow(0 1.5px 1px rgba(0,0,0,.35)); animation: sew 3.2s steps(16) both; }
+.emb .thr { position: absolute; inset: 0; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
+  background: repeating-linear-gradient(62deg, rgba(255,255,255,.35) 0 1px, transparent 1px 3px), repeating-linear-gradient(-62deg, rgba(0,0,0,.12) 0 1px, transparent 1px 4px); mix-blend-mode: overlay; animation: sew 3.2s steps(16) both; }
+@keyframes sew { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.ndl-y { position: absolute; left: 0; right: 0; top: 0; height: 0; animation: ndly 3.2s steps(16) both, ndlout .4s 3.2s both; }
+.ndl-x { position: absolute; top: 0; left: 0; animation: ndlx .2s linear infinite alternate; }
+.ndl-x b { position: absolute; left: -2px; bottom: -4px; width: 4px; height: 46px; border-radius: 2px 2px 50% 50%; background: linear-gradient(90deg, #94a3b8, #f8fafc 45%, #64748b); box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+.ndl-x b::before { content: ""; position: absolute; left: 1px; top: 6px; width: 2px; height: 7px; border-radius: 2px; background: #334155; }
+.ndl-x b::after { content: ""; position: absolute; left: 1px; top: -40px; width: 1.5px; height: 46px; background: var(--a); opacity: .8; }
+@keyframes ndly { to { top: 100%; } }
+@keyframes ndlx { from { left: 0; } to { left: 100%; } }
+@keyframes ndlout { to { opacity: 0; } }
+.mock-tag { position: absolute; left: 12px; top: 12px; display: inline-flex; gap: 6px; align-items: center; background: rgba(255,253,249,.92); color: var(--ink); font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px; animation: tagdone 3.4s both; }
+@keyframes tagdone { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }

@@ -1,0 +1,26 @@
+{
+    "slug":  "bordacotiza",
+    "scheme":  "light",
+    "shots":  [
+                  {
+                      "name":  "01-cotizacion",
+                      "url":  "http://localhost/PersonalProjects/ventas-redes/demos/06-bordados-confeccion/?shot#cotizar",
+                      "wait":  1800,
+                      "eval":  [
+                                   "document.querySelector(\u0027[data-act=sample]\u0027)?.click()",
+                                   "setTimeout(()=\u003edocument.querySelector(\u0027#mock\u0027)?.scrollIntoView({block:\u0027center\u0027}),2500)"
+                               ],
+                      "after_wait":  6500
+                  },
+                  {
+                      "name":  "02-cotizaciones",
+                      "url":  "http://localhost/PersonalProjects/ventas-redes/demos/06-bordados-confeccion/?shot#historial",
+                      "wait":  1800
+                  },
+                  {
+                      "name":  "03-tarifas",
+                      "url":  "http://localhost/PersonalProjects/ventas-redes/demos/06-bordados-confeccion/?shot#tarifas",
+                      "wait":  1800
+                  }
+              ]
+}

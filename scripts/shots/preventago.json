@@ -1,0 +1,30 @@
+{
+ "slug": "preventago",
+ "scheme": "light",
+ "shots": [
+  {
+   "name": "01-ruta-en-vivo",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/12-distribuidoras/?shot#ruta",
+   "wait": 1800,
+   "eval": [
+    "document.querySelector('.rmap')?.scrollIntoView({block:'center'})"
+   ],
+   "after_wait": 2500
+  },
+  {
+   "name": "02-pedidos",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/12-distribuidoras/?shot#pedidos",
+   "wait": 1800
+  },
+  {
+   "name": "03-por-cobrar",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/12-distribuidoras/?shot#cobrar",
+   "wait": 1800
+  },
+  {
+   "name": "04-reportes",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/12-distribuidoras/?shot#reportes",
+   "wait": 1800
+  }
+ ]
+}

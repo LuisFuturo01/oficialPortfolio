@@ -1,0 +1,77 @@
+/* PreventaGo · logística: menú en forma de ruta con paradas, fondo de mapa punteado, verde campo */
+:root {
+  --font: "Manrope", system-ui, sans-serif;
+  --bg: #f1f5f1; --card: #ffffff; --card2: #f6f9f6; --hover: #edf3ee; --track: #e2ebe3; --in-bg: #fff;
+  --line: #dce6dd; --line2: #ebf1ec; --line3: #c0d0c2; --ink: #0f2016; --ink2: #2e4535; --muted: #617a68; --muted2: #94a99a;
+  --r: 14px; --r2: 10px; --r3: 8px; --sh: 0 10px 30px -20px rgba(20,70,40,.35);
+  --forest: #0f2a1b;
+}
+[data-theme="dark"] {
+  --bg: #08120c; --card: #0e1b13; --card2: #112118; --hover: #15281d; --track: #182d20; --in-bg: #0b170f;
+  --line: #1b3224; --line2: #15281c; --line3: #29473a; --ink: #e2f2e7; --ink2: #b8d3c0; --muted: #7c9a85; --muted2: #55725e;
+  --forest: #050c08;
+}
+body { background-color: var(--bg); background-image: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1.2px); background-size: 18px 18px; }
+
+.pv-app { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.pv-side { position: sticky; top: 0; height: 100vh; background: var(--forest); color: #d4e5d9; padding: 22px 20px; display: flex; flex-direction: column; gap: 26px; overflow: hidden; }
+.pv-side::after { content: ""; position: absolute; right: -60px; bottom: -40px; width: 260px; height: 260px; border: 2px dashed rgba(255,255,255,.07); border-radius: 50%; }
+.pv-brand { display: flex; align-items: center; gap: 12px; }
+.pv-brand .mark { border-radius: 12px; box-shadow: none; }
+.pv-brand b { display: block; font-size: 19px; color: #fff; font-weight: 800; letter-spacing: -.4px; }
+.pv-brand small { font-size: 12px; color: #86a690; }
+.pv-route { font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #86a690; font-weight: 700; }
+/* Cada opción es una parada de la ruta */
+.pv-nav { gap: 0; position: relative; padding-left: 6px; }
+.pv-nav::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; border-left: 2px dashed rgba(255,255,255,.18); }
+.pv-nav a { gap: 14px; padding: 12px 10px; border-radius: 12px; color: #b9cfc0; font-weight: 600; }
+.pv-nav a svg { width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: var(--forest); border: 2px solid rgba(255,255,255,.22); position: relative; z-index: 1; flex: none; }
+.pv-nav a:hover { background: rgba(255,255,255,.05); color: #fff; }
+.pv-nav a.on { background: rgba(255,255,255,.07); color: #fff; }
+.pv-nav a.on svg { background: var(--a); border-color: var(--a); color: var(--forest); box-shadow: 0 0 0 5px color-mix(in srgb, var(--a) 25%, transparent); }
+.pv-nav a.on::before { display: none; }
+.pv-live { margin-top: auto; border-radius: 14px; background: rgba(255,255,255,.05); padding: 14px; font-size: 12.5px; position: relative; z-index: 1; }
+.pv-live b { display: block; color: #fff; font-size: 13.5px; margin-bottom: 8px; }
+.pv-live div { display: flex; align-items: center; gap: 8px; padding: 4px 0; color: #b9cfc0; }
+.pv-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--a); box-shadow: 0 0 0 3px color-mix(in srgb, var(--a) 25%, transparent); }
+.pv-main { min-width: 0; }
+.pv-top { display: flex; align-items: center; gap: 12px; padding: 22px 30px 4px; }
+.pv-top .grow { flex: 1; min-width: 0; }
+.pv-top small { font-size: 12px; font-weight: 700; color: var(--a); letter-spacing: .5px; text-transform: uppercase; }
+.pv-top h1 { font-size: 27px; font-weight: 800; letter-spacing: -.8px; }
+.pv-top .me { background: var(--card); }
+.content { padding: 16px 30px 90px; }
+
+/* Componentes */
+.card { border: 1px solid var(--line); }
+.card-h h3 { font-weight: 800; }
+.btn { border-radius: 10px; box-shadow: none; }
+.kpi::after { display: none; }
+.kpi .ic { border-radius: 50%; }
+.tip { border-radius: 12px; border-style: solid; }
+.tbl th { background: var(--card2); }
+.app-h { background: var(--forest) !important; }
+
+@media (max-width: 920px) {
+  .pv-app { grid-template-columns: minmax(0, 1fr); }
+  .pv-side { display: none; }
+  .pv-top { padding: 16px 14px 0; } .pv-top .me { display: none; } .pv-top h1 { font-size: 21px; }
+  .content { padding: 12px 14px 100px; }
+  .tabbar { background: var(--forest); border-top: 0; } .tabbar a { color: #86a690; } .tabbar a.on { color: #fff; }
+}
+
+/* ---------- Mapa de la ruta en vivo ---------- */
+.rmap svg { width: 100%; display: block; border-radius: 14px; }
+.m-bg { fill: color-mix(in srgb, var(--a) 6%, var(--card2)); }
+.m-bl rect { fill: color-mix(in srgb, var(--ink) 7%, var(--card)); }
+.m-river { fill: none; stroke: #7dd3fc; stroke-width: 12; opacity: .55; stroke-linecap: round; }
+.m-park { fill: #86efac; opacity: .45; }
+.m-av { stroke: var(--card); stroke-width: 9; fill: none; }
+.m-rt { fill: none; stroke: color-mix(in srgb, var(--a) 30%, transparent); stroke-width: 7; stroke-linecap: round; }
+.m-rt2 { fill: none; stroke: var(--a); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; animation: rtflow 1s linear infinite; }
+@keyframes rtflow { to { stroke-dashoffset: -10; } }
+.stop circle { fill: var(--card); stroke: var(--muted2); stroke-width: 3; animation: stopv 16s linear infinite; }
+.stop text { font: 700 9.5px var(--font); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+@keyframes stopv { 0% { fill: var(--a); stroke: var(--a); r: 12px; } 5% { fill: var(--a); stroke: var(--a); r: 7px; } 97% { fill: var(--a); stroke: var(--a); } 98%, 100% { fill: var(--card); stroke: var(--muted2); } }
+.truck .tb { fill: var(--a); } .truck .tc { fill: var(--forest, #0f2a1b); } .truck .tw { fill: #111; stroke: #fff; stroke-width: 1; }
+.truck { filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }

@@ -1,0 +1,27 @@
+{
+ "slug": "farmacontrol",
+ "scheme": "light",
+ "shots": [
+  {
+   "name": "01-resumen",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/07-farmacias/?shot#inicio",
+   "wait": 1800,
+   "after_wait": 1500
+  },
+  {
+   "name": "02-vencimientos",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/07-farmacias/?shot#vencimientos",
+   "wait": 1800
+  },
+  {
+   "name": "03-venta-rapida",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/07-farmacias/?shot#venta",
+   "wait": 1800
+  },
+  {
+   "name": "04-inventario",
+   "url": "http://localhost/PersonalProjects/ventas-redes/demos/07-farmacias/?shot#inventario",
+   "wait": 1800
+  }
+ ]
+}

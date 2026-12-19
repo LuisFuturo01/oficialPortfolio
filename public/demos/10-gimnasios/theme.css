@@ -1,0 +1,86 @@
+/* GymAccess · deportivo: negro, rojo intenso, tipografía condensada gigante, pestañas inclinadas */
+:root {
+  --font: "Barlow", system-ui, sans-serif; --big: "Anton", Impact, sans-serif;
+  --bg: #f4f4f2; --card: #ffffff; --card2: #f6f6f4; --hover: #efefec; --track: #e7e7e3; --in-bg: #fff;
+  --line: #e2e2de; --line2: #eeeeea; --line3: #c7c7c1; --ink: #0d0d0d; --ink2: #2b2b2b; --muted: #6e6e68; --muted2: #a0a09a;
+  --r: 2px; --r2: 2px; --r3: 2px; --sh: none;
+}
+[data-theme="dark"] {
+  --bg: #0a0a0a; --card: #141414; --card2: #191919; --hover: #1f1f1f; --track: #222; --in-bg: #111;
+  --line: #262626; --line2: #1c1c1c; --line3: #3a3a3a; --ink: #f5f5f3; --ink2: #d4d4d0; --muted: #8f8f8a; --muted2: #62625e;
+}
+h1, h2, .kpi b, .plan .p, .res h3 { font-family: var(--big); font-weight: 400; letter-spacing: .5px; text-transform: uppercase; }
+
+.gy-h { background: #0a0a0a; color: #fff; border-bottom: 4px solid var(--a); }
+.gy-in { max-width: 1320px; margin: 0 auto; padding: 0 28px; height: 78px; display: flex; align-items: center; gap: 26px; }
+.gy-logo { font-family: var(--big); font-size: 34px; line-height: 1; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.gy-logo i { color: var(--a); font-style: normal; }
+.gy-logo .mark { width: 38px; height: 38px; border-radius: 2px; transform: skewX(-12deg); box-shadow: none; }
+.gy-logo .mark::before, .gy-logo .mark::after { display: none; }
+.gy-nav { flex-direction: row; gap: 6px; }
+.gy-nav a { transform: skewX(-12deg); border-radius: 0; padding: 10px 20px; color: #bdbdb8; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; font-size: 13px; background: #161616; }
+.gy-nav a > * { transform: skewX(12deg); }
+.gy-nav a:hover { background: #222; color: #fff; }
+.gy-nav a.on { background: var(--a); color: #fff; }
+.gy-nav a.on::before { display: none; }
+.gy-nav a .cnt { background: #fff; color: #0a0a0a; border-radius: 0; }
+.gy-in .sp { flex: 1; }
+.gy-in .ibtn { background: #161616; border: 0; border-radius: 2px; color: #fff; }
+.gy-in .ibtn .dot { border-color: #0a0a0a; }
+.gy-in .me { background: #161616; border: 0; border-radius: 2px; color: #fff; }
+.gy-in .me small { color: #8f8f8a; }
+.gy-in .av { border-radius: 2px; }
+.gy-t { max-width: 1320px; margin: 0 auto; padding: 26px 28px 0; display: flex; align-items: flex-end; gap: 16px; }
+.gy-t h1 { font-size: clamp(40px, 6vw, 72px); line-height: .9; }
+.gy-t span { font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: var(--a); padding-bottom: 8px; }
+.content { max-width: 1320px; margin: 0 auto; width: 100%; padding: 20px 28px 90px; }
+
+/* Componentes con energía */
+.card { border: 0; border-left: 4px solid var(--a); }
+.card-h h3 { font-family: var(--big); font-weight: 400; font-size: 22px; letter-spacing: .6px; text-transform: uppercase; }
+.btn { border-radius: 2px; background: var(--a); box-shadow: none; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; transform: skewX(-8deg); }
+.btn > * { transform: skewX(8deg); }
+.btn:hover { box-shadow: none; filter: brightness(1.1); }
+.btn.ghost { background: var(--ink); color: var(--card); border: 0; }
+.kpi { border-left-color: var(--kc, var(--a)); }
+.kpi::after { display: none; }
+.kpi .ic { border-radius: 2px; background: var(--ink); color: #fff; }
+.kpi b { font-size: 40px; line-height: 1; }
+.kpi small { text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; font-size: 11px; }
+.badge { border-radius: 2px; text-transform: uppercase; letter-spacing: .8px; font-size: 10.5px; }
+.chip { border-radius: 2px; text-transform: uppercase; font-weight: 700; letter-spacing: .8px; font-size: 12px; }
+.chip.on { background: var(--a); border-color: var(--a); color: #fff; }
+.tip { border-radius: 2px; border: 0; border-left: 4px solid var(--a); background: var(--card); }
+.tbl th { background: var(--ink); color: var(--card); }
+.av { border-radius: 2px; }
+.bars .bv { border-radius: 0; background: var(--track); }
+.bars .bc.hi .bv { background: var(--a); box-shadow: none; }
+.prog { border-radius: 0; } .prog i { border-radius: 0; background: var(--a); }
+.modal { border-radius: 2px; border-top: 4px solid var(--a); }
+.gate { border-radius: 2px !important; border-left: 6px solid var(--a); }
+.plan { border-radius: 2px !important; }
+.card-qr { border-radius: 2px !important; }
+.res { border-radius: 2px !important; }
+
+@media (max-width: 920px) {
+  .gy-in { padding: 0 14px; height: 62px; } .gy-nav, .gy-in .me { display: none; } .gy-logo { font-size: 26px; }
+  .gy-t { padding: 18px 14px 0; } .gy-t span { display: none; }
+  .content { padding: 14px 14px 100px; }
+  .tabbar { background: #0a0a0a; border-top: 3px solid var(--a); } .tabbar a { color: #8f8f8a; } .tabbar a.on { color: #fff; }
+}
+
+.gy-nav a { white-space: nowrap; }
+@media (max-width: 1180px) { .gy-in { gap: 16px; } .gy-in .me div { display: none; } .gy-nav a { padding: 10px 14px; } }
+
+/* ---------- Resultado del acceso: gira en 3D, chispas o sacudida ---------- */
+#gres { perspective: 900px; }
+.res { animation: resin .6s cubic-bezier(.3,1.4,.5,1) both; transform-origin: center; position: relative; overflow: hidden; }
+.res::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 48%, transparent 62%); transform: translateX(-100%); animation: ressh 1.1s .35s ease-out; pointer-events: none; }
+.res.bad { animation: resin .5s cubic-bezier(.3,1.4,.5,1) both, shake .45s .5s; }
+.res .ic { position: relative; }
+.res.ok .ic::before, .res.ok .ic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid currentColor; animation: ripple 1.4s .3s ease-out infinite; }
+.res.ok .ic::after { animation-delay: .9s; }
+@keyframes resin { from { transform: rotateY(-75deg) scale(.85); opacity: 0; } }
+@keyframes ressh { to { transform: translateX(100%); } }
+@keyframes shake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+@keyframes ripple { from { transform: scale(1); opacity: .8; } to { transform: scale(2.2); opacity: 0; } }
