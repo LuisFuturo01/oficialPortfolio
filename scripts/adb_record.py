@@ -56,16 +56,20 @@ def seq_luchopolis():
 
 
 def seq_kivva():
-    time.sleep(3)
-    tap(355, 1500, 3)      # Calendario
-    tap(486, 1500, 3)      # Workspace
-    tap(618, 1500, 3)      # Alarmas
-    tap(632, 1346, 3)      # Nueva alarma
-    swipe(360, 1300, 360, 700, 2)
-    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); time.sleep(1.5)
-    tap(355, 1500, 3)
-    tap(632, 1346, 3)      # Nueva entrada
-    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); time.sleep(1.5)
+    # Solo navega y abre formularios: no guarda nada en la cuenta
+    back = lambda: (adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'), time.sleep(1.4))  # noqa: E731
+    time.sleep(2.5)
+    tap(270, 1500, 2.6)    # Calendario
+    tap(579, 1344, 2.8)    # Nueva entrada
+    back()
+    tap(450, 1500, 2.4)    # Notas
+    tap(300, 560, 4.0)     # Abrir pizarra
+    back()
+    tap(630, 1500, 2.4)    # Alarmas
+    tap(360, 714, 2.6)     # Nueva alarma
+    swipe(360, 1300, 360, 800, 1.8)
+    back()
+    tap(90, 1500, 2.0)     # Inicio
 
 
 APPS = {  # slug, secuencia, límite (s), paquete, horizontal

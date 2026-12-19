@@ -679,9 +679,12 @@ export const projects = [
     stack: ['Flutter', 'Dart', 'HTML', 'CSS', 'JavaScript'],
     links: { github: `${GH}/kivva_web_publish` },
     shots: shots('kivva', [
+      ['10-inicio', 'App: inicio con tareas y eventos del día', 'App: home with today\'s tasks and events', { desktop: false }],
       ['11-calendario', 'App: calendario con agenda', 'App: calendar with schedule', { desktop: false }],
       ['12-nueva-entrada', 'App: nueva tarea o evento', 'App: new task or event', { desktop: false }],
-      ['13-proyectos', 'App: workspace de notas', 'App: notes workspace', { desktop: false }],
+      ['13-notas', 'App: notas, documentos y pizarras compartidas', 'App: notes, documents and shared whiteboards', { desktop: false }],
+      ['14-pizarra', 'App: pizarra de dibujo libre', 'App: free-drawing whiteboard', { desktop: false }],
+      ['16-alarmas', 'App: alarmas y aniversarios', 'App: alarms and anniversaries', { desktop: false }],
       ['15-nueva-alarma', 'App: alarmas con tonos', 'App: alarms with tones', { desktop: false }],
       ['01-hero', 'Landing: tu ecosistema productivo', 'Landing: your productivity ecosystem'],
       ['02-scroll', 'Organización total y pizarra', 'Full organization and whiteboard'],

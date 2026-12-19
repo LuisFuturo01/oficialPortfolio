@@ -1,0 +1,9 @@
+{"slug":"kivva","package":"com.luis.kivva","pixelate":false,"steps":[
+ {"shot":"10-inicio"},
+ {"tap":[270,1500],"after":2.2},{"shot":"11-calendario"},
+ {"tap":[579,1344],"after":2.2},{"shot":"12-nueva-entrada"},{"back":1},
+ {"tap":[450,1500],"after":2.2},{"shot":"13-notas"},
+ {"tap":[300,560],"after":4},{"shot":"14-pizarra"},{"back":1},
+ {"tap":[630,1500],"after":2.2},{"shot":"16-alarmas"},
+ {"tap":[360,714],"after":2.2},{"shot":"15-nueva-alarma"},{"back":1}
+]}
