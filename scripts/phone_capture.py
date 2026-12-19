@@ -52,7 +52,7 @@ def nodes():
 
 def is_safe(label, cfg):
     label = label.strip()
-    if not label:
+    if not label or any(re.search(r, label) for r in cfg.get('safe_whole_re', [])):
         return True
     parts = [p.strip() for p in label.split('\n') if p.strip()]
     ok = lambda p: p in cfg.get('safe', []) or any(re.search(r, p) for r in cfg.get('safe_re', []))  # noqa: E731
@@ -109,6 +109,10 @@ def main():
         time.sleep(cfg.get('launch_wait', 4))
     frames = []  # (imagen, segundos en pantalla)
     for st in cfg['steps']:
+        focus = adb('shell', 'dumpsys', 'window').stdout.decode('utf-8', 'replace')
+        cur = re.search(r'mCurrentFocus=.*', focus)
+        if cur and cfg['package'] not in cur.group(0):  # la app se cerró o se bloqueó: no tocar otras apps
+            sys.exit(f'La app {cfg["package"]} no está al frente ({cur.group(0).strip()}); se detiene.')
         if 'tap' in st:
             adb('shell', 'input', 'tap', *map(str, st['tap'])); time.sleep(st.get('after', 1.6))
         elif 'swipe' in st:
@@ -127,7 +131,8 @@ def main():
                 small.save(dst, 'WEBP', quality=80, method=6)
                 print('ok', dst, f'pixelados: {len(found)}', found[:6])
             frames.append((im, st.get('hold', 2.2)))
-    adb('shell', 'input', 'keyevent', 'KEYCODE_HOME')
+    if cfg.get('launch', True):
+        adb('shell', 'input', 'keyevent', 'KEYCODE_HOME')
 
     if '--video' in sys.argv and frames:
         make_video(frames, out)

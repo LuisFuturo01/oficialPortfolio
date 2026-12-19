@@ -640,15 +640,13 @@ export const projects = [
     stack: ['Flutter', 'Dart', 'Supabase', 'HTML', 'CSS', 'JavaScript'],
     links: { github: `${GH}/locky-sure` },
     shots: shots('locky', [
-      ['c01-bloqueo-pin', 'App: desbloqueo con PIN local o huella', 'App: unlock with local PIN or fingerprint', { desktop: false }],
-      ['c03-generador', 'App: generador de contraseñas seguras', 'App: strong password generator', { desktop: false }],
-      ['c05-patron', 'App: guardar patrones de desbloqueo (3×3 a 6×6)', 'App: store unlock patterns (3×3 to 6×6)', { desktop: false }],
+      ['c01-dashboard', 'App: resumen de la bóveda (nombres pixelados)', 'App: vault overview (names pixelated)', { desktop: false }],
+      ['c02-boveda', 'App: bóveda con carpetas y búsqueda (datos pixelados)', 'App: vault with folders and search (data pixelated)', { desktop: false }],
+      ['c03-nueva-credencial', 'App: nueva credencial cifrada con AES-256', 'App: new AES-256 encrypted credential', { desktop: false }],
+      ['c03b-generador', 'App: generador de contraseñas seguras', 'App: strong password generator', { desktop: false }],
       ['c04-tarjeta', 'App: tarjetas con CVV y PIN cifrados', 'App: cards with encrypted CVV and PIN', { desktop: false }],
-      ['c02-nueva-credencial', 'App: nueva credencial cifrada con AES-256', 'App: new AES-256 encrypted credential', { desktop: false }],
-      ['c06-identidad', 'App: documentos de identidad', 'App: identity documents', { desktop: false }],
-      ['c07-seguridad', 'App: cuenta, contraseña maestra y PIN local', 'App: account, master password and local PIN', { desktop: false }],
-      ['c08-temas', 'App: 6 temas visuales', 'App: 6 visual themes', { desktop: false }],
-      ['c09-sincronizacion', 'App: sincronización con la nube (Supabase)', 'App: cloud sync (Supabase)', { desktop: false }],
+      ['c05-patron', 'App: guardar patrones de desbloqueo (3×3 a 6×6)', 'App: store unlock patterns (3×3 to 6×6)', { desktop: false }],
+      ['c06-ajustes', 'App: 6 temas, contraseña de la cuenta y PIN local', 'App: 6 themes, account password and local PIN', { desktop: false }],
       ['01-hero', 'Landing: tu bóveda privada', 'Landing: your private vault'],
       ['02-caracteristicas', 'Landing: características y demo interactiva', 'Landing: features and interactive demo'],
       ['03-versiones', 'Landing: historial de versiones', 'Landing: version history'],
@@ -1209,7 +1207,7 @@ const VIDEOS = new Set([
   'ares-twin', 'abogados-jr', 'umsenos-nuclear', 'sportadmin', 'locky', 'kivva', 'luchopolis',
 ]);
 // Grabadas en el teléfono real: 'phone' (vertical) o 'landscape'
-const APP_VIDEOS = { 'laser-admin': 'phone', kivva: 'phone', luchopolis: 'landscape' };
+const APP_VIDEOS = { 'laser-admin': 'phone', kivva: 'phone', locky: 'phone', luchopolis: 'landscape' };
 
 projects.forEach((p) => {
   const base = `/projects/${p.slug}`;

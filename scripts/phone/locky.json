@@ -1,0 +1,159 @@
+{
+ "slug": "locky",
+ "package": "com.example.app",
+ "launch": false,
+ "pixelate": true,
+ "safe": [
+  "Locky",
+  "Ayuda y Guía de Uso",
+  "Tu bóveda",
+  "elementos protegidos",
+  "Claves",
+  "Carpetas",
+  "Pendientes",
+  "Todo sincronizado",
+  "Agregar rápido",
+  "Contraseña",
+  "Tarjeta",
+  "Nota",
+  "Recientes",
+  "Nuevo",
+  "Dashboard",
+  "Bóveda",
+  "Ajustes",
+  "Todo",
+  "Borrado Masivo / Selección",
+  "Copiar contraseña",
+  "Bóveda cifrada AES-256",
+  "APARIENCIA",
+  "SEGURIDAD",
+  "Grafito",
+  "Esmeralda",
+  "Océano",
+  "Coral",
+  "Rubí",
+  "Perla",
+  "Back",
+  "Nuevo Elemento",
+  "Selecciona Categoría",
+  "Cuenta / Login",
+  "Patrón",
+  "Generar Clave Segura",
+  "Más Opciones (Carpeta, URL, Notas)",
+  "Color de Etiqueta",
+  "Guardar Encriptado en Locky",
+  "Contraseña de la cuenta",
+  "Cambia la clave de tu cuenta Locky",
+  "PIN de este dispositivo",
+  "Tamaño de Matriz",
+  "3x3",
+  "4x4",
+  "5x5",
+  "6x6",
+  "Título del Patrón *"
+ ],
+ "safe_re": [
+  "^\\d+$",
+  "^Tab \\d of \\d$",
+  "^Crea un PIN para desbloquear",
+  "^Desliza o toca los puntos"
+ ],
+ "steps": [
+  {
+   "tap": [
+    120,
+    1500
+   ],
+   "after": 2.2
+  },
+  {
+   "shot": "c01-dashboard",
+   "hold": 2.6
+  },
+  {
+   "tap": [
+    360,
+    1500
+   ],
+   "after": 2.2
+  },
+  {
+   "shot": "c02-boveda",
+   "hold": 2.6
+  },
+  {
+   "tap": [
+    600,
+    1500
+   ],
+   "after": 2.2
+  },
+  {
+   "shot": "c06-ajustes",
+   "hold": 2.4
+  },
+  {
+   "tap": [
+    120,
+    1500
+   ],
+   "after": 2.0
+  },
+  {
+   "tap": [
+    140,
+    960
+   ],
+   "after": 2.4
+  },
+  {
+   "shot": "c03-nueva-credencial",
+   "hold": 2.2
+  },
+  {
+   "tap": [
+    632,
+    772
+   ],
+   "after": 2.0
+  },
+  {
+   "shot": "c03b-generador",
+   "hold": 2.2
+  },
+  {
+   "tap": [
+    443,
+    332
+   ],
+   "after": 2.0
+  },
+  {
+   "shot": "c04-tarjeta",
+   "hold": 2.2
+  },
+  {
+   "tap": [
+    618,
+    332
+   ],
+   "after": 2.0
+  },
+  {
+   "shot": "c05-patron",
+   "hold": 2.6
+  },
+  {
+   "back": 1,
+   "after": 2.0
+  },
+  {
+   "shot": "c99-salida",
+   "video_only": true,
+   "hold": 0.1
+  }
+ ],
+ "safe_whole_re": [
+  "^PIN de este dispositivo\\nCrea un PIN para desbloquear"
+ ]
+}
