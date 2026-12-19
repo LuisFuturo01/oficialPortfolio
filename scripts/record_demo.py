@@ -5,6 +5,7 @@ JSON: {"slug": "...", "width": 1280, "height": 800, "storage_origin"?, "storage"
 Pasos: {"goto": url} {"wait": ms} {"click": sel} {"tap": [x, y]} {"fill": [sel, texto]}
        {"type": [sel, texto]} {"upload": [sel, ruta|lista]} {"scroll": px} {"scrollto": sel}
        {"mouse": [[x, y], ...]} {"eval": js} {"key": "Enter"}
+       {"clickseq": [sel, [i, ...], ms]} clics en orden (patrones)
 Salida: public/projects/<slug>/demo.webm + demo-poster.webp
 """
 import json
@@ -103,6 +104,13 @@ def step(page, k, v):
                 x, y = bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2
                 page.mouse.move(x, y); page.mouse.down()
                 page.mouse.move(x + v[1], y + v[2], steps=25); page.mouse.up()
+            elif k == 'clickseq':  # [selector, [índices], ms]: hace clic en esos elementos en orden (p. ej. un patrón)
+                items = page.locator(v[0])
+                for i in v[1]:
+                    bb = items.nth(i).bounding_box()
+                    page.mouse.move(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2, steps=12)
+                    page.mouse.click(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2)
+                    page.wait_for_timeout(v[2] if len(v) > 2 else 260)
             elif k == 'hold':  # [tecla, ms]: mantiene presionada una tecla
                 page.keyboard.down(v[0]); page.wait_for_timeout(v[1]); page.keyboard.up(v[0])
             elif k == 'eval':
